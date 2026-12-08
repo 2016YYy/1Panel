@@ -1,6 +1,7 @@
 package v2
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/1Panel-dev/1Panel/agent/app/api/v2/helper"
@@ -163,28 +164,33 @@ func (b *BaseApi) GetAppDetailByID(c *gin.Context) {
 // @Router /apps/install [post]
 // @x-panel-log {"bodyKeys":["name"],"paramKeys":[],"BeforeFunctions":[],"formatZH":"安装应用 [name]","formatEN":"Install app [name]"}
 func (b *BaseApi) InstallApp(c *gin.Context) {
-	installApp(c, appService.Install)
+	HandleAppInstall(c, appService.Install)
 }
 
-func (b *BaseApi) InstallClusterApp(c *gin.Context) {
-	installApp(c, service.AppService{}.InstallCluster)
-}
-
-func installApp(c *gin.Context, installFunc func(request.AppInstallCreate, bool) (*model.AppInstall, error)) {
+func HandleAppInstall(c *gin.Context, installFunc func(request.AppInstallCreate, bool) (*model.AppInstall, error)) {
 	var req request.AppInstallCreate
 	if err := helper.CheckBindAndValidate(&req, c); err != nil {
 		return
 	}
 	install, err := installFunc(req, true)
 	if err != nil {
-		if install != nil && install.ID > 0 && constant.IsClusterApp(install.App.Key) {
-			helper.ErrorWithDetailAndData(c, http.StatusInternalServerError, "ErrInternalServer", err, gin.H{"appInstallID": install.ID})
-			return
-		}
-		helper.InternalServer(c, err)
+		RespondAppInstallError(c, install, err)
 		return
 	}
 	helper.SuccessWithData(c, install)
+}
+
+func RespondAppInstallError(c *gin.Context, install *model.AppInstall, err error) {
+	var portConflict *service.ClusterPortConflict
+	if errors.As(err, &portConflict) {
+		helper.ErrorWithDetailAndData(c, http.StatusConflict, "ErrInternalServer", err, gin.H{"portConflict": portConflict})
+		return
+	}
+	if install != nil && install.ID > 0 && constant.IsClusterApp(install.App.Key) {
+		helper.ErrorWithDetailAndData(c, http.StatusInternalServerError, "ErrInternalServer", err, gin.H{"appInstallID": install.ID})
+		return
+	}
+	helper.InternalServer(c, err)
 }
 
 // @Tags App

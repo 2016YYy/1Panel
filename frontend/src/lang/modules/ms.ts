@@ -2552,6 +2552,11 @@ const message = {
             'Ujian semula mengekalkan parameter tugas. Sahkan perkhidmatan model semasa; kelayakan dimuatkan daripada perkhidmatan yang dipilih.',
     },
     benchmarkOverview: {
+        pointDifferences: 'Perbezaan titik ujian',
+        legacyPoints: 'Laporan lama ini tiada titik ujian beban. Lihat hasilnya dalam laporan individu.',
+        selectTwo: 'Pilih dua laporan yang berbeza.',
+        compareReports: 'Bandingkan laporan',
+        noCommonPoint: 'Kedua-dua laporan perlu mempunyai hasil yang sah untuk beban yang sama.',
         comparison: 'Perbandingan senario dan keserentakan',
         comparisonHelp: 'Pilih senario dan tahap keserentakan untuk melihat metrik bagi gabungan tersebut.',
         dataComparison: 'Perbandingan data',
@@ -2974,6 +2979,7 @@ const message = {
         goSetting: 'Pergi ke tetapan',
     },
     cronjob: {
+        skippedCount: 'Bilangan pelaksanaan berjadual yang dilangkau',
         websiteGroupDynamicHelper:
             'Pilihan “Semua” dalam kumpulan mengikuti perubahan ahli kumpulan; laman web yang dipilih secara individu disimpan sebagai senarai tetap.',
         websiteSelectionMissing: 'Pilihan tidak tersedia',
@@ -8778,19 +8784,19 @@ const message = {
             restoreOriginalWarning:
                 'Sambungan pangkalan data akan terputus. Kluster asal akan kembali ke keadaan semasa sandaran dan replika akan disegerakkan semula.',
             restoreOriginalConfirm: 'Masukkan nama kluster {0} untuk mengesahkan penimpaan.',
-            restoreCredentials:
-                'Masukkan bukti kelayakan pentadbir dan replikasi yang sah semasa sandaran dibuat. Jika anda memilih untuk menggantikan bukti kelayakan replikasi, masukkan pengguna dan kata laluan replikasi baharu.',
-            restoreCredentialAtBackup: '{0} semasa sandaran dibuat',
-            restoreSetNewAdminPassword: 'Tetapkan kata laluan pentadbir baharu',
             restoreNewAdminPassword: 'Kata laluan pentadbir baharu',
-            restoreReplaceReplicationCredentials: 'Gantikan bukti kelayakan replikasi',
             restoreNewReplicationUser: 'Pengguna replikasi baharu',
             restoreNewReplicationPassword: 'Kata laluan replikasi baharu',
-            restoreRetryCredentials: 'Cuba kemas kini bukti kelayakan semula',
-            restoreRetryCredentialsHelp:
-                'Data telah dipulihkan. Masukkan semula bukti kelayakan yang anda pilih untuk dikemas kini semasa pemulihan.',
+            restoreReplicationUserFormat: 'Guna huruf ASCII, digit atau _. Mula dengan huruf atau _.',
+            restoreReplicationUserReserved: 'Nama pengguna ini dikhaskan.',
+            restoreCredentialPasswordFormat:
+                'Kata laluan boleh mengandungi sehingga 512 bait UTF-8 dan tidak boleh mengandungi aksara kawalan.',
             archiveImportHint:
-                'Pilih sandaran kluster .tar.gz yang dihasilkan oleh HA Aplikasi. Jika disulitkan, masukkan kata laluan asal.',
+                'Hanya sandaran kluster .tar.gz yang dihasilkan oleh ciri Ketersediaan Tinggi Aplikasi disokong. Arkib mesti mengandungi fail manifest.json.',
+            archiveImportCrossServerHint:
+                'Sandaran daripada pelayan lain boleh diimport dan dipulihkan sebagai kluster baharu pada nod tempat sandaran diimport. Nod itu mesti menyokong jenis dan versi pangkalan data yang digunakan oleh sandaran.',
+            archiveImportPasswordHint: 'Untuk sandaran yang disulitkan, masukkan kata laluan asal semasa pemulihan.',
+            validateArchive: 'Sahkan sandaran',
             backupDataSize: 'Saiz Data',
             appStoreOnly: 'Pasang dan naik taraf aplikasi ini di Ketersediaan Tinggi Aplikasi.',
             noMatchingReplicaVersion: 'Nod ini tidak mempunyai templat replika yang sepadan dengan versi nod utama.',
@@ -8854,11 +8860,13 @@ const message = {
             noParameters: 'Tiada parameter untuk dipaparkan',
             lagSeconds: 'Kelewatan replikasi (saat)',
             offsetBytes: 'Ofset replikasi (bait)',
+            memberOperationConfirm: 'Jalankan tindakan “{1}” pada ahli kluster “{0}”?',
             taskQueued: 'Tugas diterima',
             removeRecord: 'Padam Rekod',
             removeClusterRecordNotice: 'Tindakan ini akan memadamkan rekod kluster.',
             removeMemberRecordNotice: 'Tindakan ini akan memadamkan rekod ahli kluster.',
-            deleteImageHelper: 'Padam imej yang berkaitan dengan kluster. Tugas akan diteruskan jika pemadaman gagal.',
+            deleteImageHelper:
+                'Padam imej ahli kluster ini daripada nodnya. Imej yang masih digunakan oleh kontena akan dilangkau. Penyahpasangan diteruskan jika pembersihan gagal.',
             deleteClusterBackups: 'Padam Sandaran Kluster Ini',
             deleteClusterBackupsHelper:
                 'Selepas penyahpasangan berjaya, semua sandaran kluster ini akan dipadamkan, termasuk sandaran sebelum naik taraf.',

@@ -2478,6 +2478,11 @@ const message = {
         goSettings: '설정으로 이동',
     },
     benchmarkOverview: {
+        pointDifferences: '측정 지점 차이',
+        legacyPoints: '이전 형식의 보고서에는 부하 측정 지점이 없습니다. 결과는 개별 보고서에서 확인할 수 있습니다.',
+        selectTwo: '서로 다른 보고서 두 개를 선택하세요.',
+        compareReports: '보고서 비교',
+        noCommonPoint: '비교하려면 두 보고서 모두 같은 부하 조건에서 유효한 결과가 있어야 합니다.',
         comparison: '시나리오 및 동시 요청 수 비교',
         comparisonHelp: '시나리오와 동시 요청 수를 선택하면 해당 조합의 지표를 볼 수 있습니다.',
         dataComparison: '데이터 비교',
@@ -2885,6 +2890,7 @@ const message = {
         goSetting: '설정으로 이동',
     },
     cronjob: {
+        skippedCount: '건너뛴 예약 실행 횟수',
         websiteGroupDynamicHelper:
             '그룹 내 “전체”를 선택하면 그룹 구성 변경이 자동으로 반영됩니다. 개별 사이트를 선택하면 고정 목록으로 저장됩니다.',
         websiteSelectionMissing: '유효하지 않은 선택',
@@ -8460,19 +8466,18 @@ const message = {
             restoreOriginalWarning:
                 '데이터베이스 연결이 끊깁니다. 원래 클러스터는 백업 시점의 상태로 돌아가며 복제본은 다시 동기화됩니다.',
             restoreOriginalConfirm: '덮어쓰기를 확인하려면 클러스터 이름 {0}을 입력하세요.',
-            restoreCredentials:
-                '백업 당시 유효했던 관리자 및 복제 인증 정보를 입력하세요. 복제 인증 정보를 교체하려면 새 복제 사용자와 비밀번호를 입력하세요.',
-            restoreCredentialAtBackup: '백업 당시의 {0}',
-            restoreSetNewAdminPassword: '새 관리자 비밀번호 설정',
             restoreNewAdminPassword: '새 관리자 비밀번호',
-            restoreReplaceReplicationCredentials: '복제 인증 정보 교체',
             restoreNewReplicationUser: '새 복제 사용자',
             restoreNewReplicationPassword: '새 복제 비밀번호',
-            restoreRetryCredentials: '인증 정보 업데이트 재시도',
-            restoreRetryCredentialsHelp:
-                '데이터가 복원되었습니다. 복원할 때 업데이트하기로 선택한 인증 정보를 다시 입력하세요.',
+            restoreReplicationUserFormat: '영문자, 숫자, _만 허용됩니다. 영문자나 _로 시작하세요.',
+            restoreReplicationUserReserved: '예약된 사용자 이름입니다.',
+            restoreCredentialPasswordFormat: '비밀번호는 UTF-8 기준 최대 512바이트이며 제어 문자를 포함할 수 없습니다.',
             archiveImportHint:
-                '애플리케이션 고가용성에서 생성한 .tar.gz 클러스터 백업을 선택하세요. 암호화된 백업에는 생성 시 설정한 암호를 입력하세요.',
+                '애플리케이션 고가용성에서 만든 .tar.gz 클러스터 백업만 지원합니다. 아카이브에 manifest.json 파일이 있어야 합니다.',
+            archiveImportCrossServerHint:
+                '다른 서버에서 만든 백업도 가져올 수 있으며, 가져온 노드에서 새 클러스터로 복원할 수 있습니다. 해당 노드는 백업의 데이터베이스 유형과 버전을 지원해야 합니다.',
+            archiveImportPasswordHint: '암호화된 백업은 복원할 때 원래 백업 암호를 입력하세요.',
+            validateArchive: '백업 검증',
             backupDataSize: '데이터 크기',
             appStoreOnly: '이 애플리케이션은 애플리케이션 고가용성에서 설치하거나 업그레이드하세요.',
             noMatchingReplicaVersion: '이 노드에 마스터와 버전이 같은 복제본 템플릿이 없습니다.',
@@ -8534,11 +8539,13 @@ const message = {
             noParameters: '표시할 매개변수가 없습니다',
             lagSeconds: '복제 지연(초)',
             offsetBytes: '복제 오프셋(바이트)',
+            memberOperationConfirm: '클러스터 구성원 ‘{0}’에 ‘{1}’ 작업을 실행하시겠습니까?',
             taskQueued: '작업 접수됨',
             removeRecord: '기록 삭제',
             removeClusterRecordNotice: '이 작업은 클러스터 기록을 삭제합니다.',
             removeMemberRecordNotice: '이 작업은 구성원 기록을 삭제합니다.',
-            deleteImageHelper: '클러스터와 관련된 이미지를 삭제합니다. 삭제에 실패해도 작업은 계속됩니다.',
+            deleteImageHelper:
+                '이 클러스터 구성원이 배포된 노드에서 해당 이미지를 삭제합니다. 컨테이너가 사용 중인 이미지는 건너뜁니다. 이미지 정리에 실패해도 제거는 계속됩니다.',
             deleteClusterBackups: '이 클러스터의 백업 삭제',
             deleteClusterBackupsHelper:
                 '제거가 완료되면 업그레이드 전의 백업을 포함하여 이 클러스터의 모든 백업이 삭제됩니다.',

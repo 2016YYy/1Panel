@@ -133,6 +133,7 @@ ErrContainerMsg: 'Bekas ''{{ .name }} adalah tidak normal. Sila semak log pada h
 ErrAppBackup: '{{ .name }} sandaran aplikasi gagal {{ .err }}'
 ErrVersionTooLow: 'Versi 1Panel semasa terlalu rendah untuk mengemas kini App Store. Sila tingkatkan versi sebelum beroperasi.'
 ErrAppNameExist: 'Nama aplikasi sudah wujud'
+ErrClusterInstallNameInUse: "Nama ini sudah digunakan pada pelayan yang dipilih. Pilih nama lain untuk ahli kluster."
 ErrAppInstallNameExist: 'Nama pemasangan aplikasi {{ .name }} sudah wujud'
 AppStoreIsSyncing: 'App Store sedang menyegerak, sila cuba sebentar lagi'
 ErrGetCompose: 'Gagal mendapatkan fail docker-compose.yml {{ .detail }}'
@@ -513,6 +514,7 @@ TaskImport: 'Import data'
 TaskExport: 'Eksport'
 Website: 'Laman web'
 App: 'Aplikasi'
+TaskClusterMemberOperation: "{{ .operation }} ahli kluster [{{ .name }}]"
 Runtime: 'Persekitaran masa jalan'
 Database: 'Pangkalan Data'
 ConfigFTP: 'Buat pengguna FTP {{ .name }}'
@@ -873,10 +875,11 @@ ErrClusterUpgradeLayout: "Konfigurasi naik taraf tidak sepadan dengan bekas yang
 ErrClusterUpgradePersistence: "Pengekalan data Redis utama belum sedia. Semak tetapan pengekalan dan status cakera sebelum mencuba lagi."
 ErrClusterUpgradeRecoveryRequired: "Data ahli kluster mungkin berubah semasa naik taraf gagal. Pulihkan sandaran yang disahkan sebagai kluster baharu sebelum menyambung perkhidmatan."
 ErrClusterUpgradeTarget: "Versi ahli kluster telah berubah atau sasaran tidak lagi layak untuk dinaik taraf. Muat semula pelan naik taraf."
+TaskClusterImageInUse: "Imej sedang digunakan. Pemadaman dilangkau."
 ErrClusterUpgradeImageCleanup: "Naik taraf berjaya, tetapi imej lama {{ .name }} tidak dapat dipadamkan."
 ErrClusterUpgradeImageProbe: "Versi {{ .engine }} dalam imej sasaran {{ .image }} tidak dapat disahkan. Semak imej dan templat aplikasi."
 ErrClusterUpgradeImageVersion: "Imej sasaran {{ .image }} mengandungi {{ .engine }} {{ .actual }}, tetapi naik taraf memerlukan {{ .expected }}. Semak templat aplikasi."
-ErrClusterUpgradeComposePullPolicy: "Docker Compose tidak dapat memulakan aplikasi hanya dengan imej setempat yang telah disahkan. Kemas kini Docker Compose atau gunakan tag imej tetap."
+ErrClusterUpgradeComposePullPolicy: "Docker Compose tidak dapat memulakan ahli kluster hanya dengan imej tempatan yang telah disahkan. Kemas kini Docker Compose atau gunakan tag imej tetap."
 ErrClusterArchivePassphraseRequired: "Masukkan kata laluan sandaran."
 ErrClusterArchiveFormat: "Format fail sandaran kluster ini tidak disokong."
 ErrClusterArchiveTruncated: "Fail sandaran kluster tidak lengkap."
@@ -890,7 +893,7 @@ ErrClusterArchivePayload: "Data sandaran tidak sepadan dengan metadata sandaran 
 ErrClusterArchiveChecksum: "Jumlah semak data sandaran kluster tidak sepadan."
 ErrClusterArchiveImportHeader: "Pengepala permintaan import sandaran kluster tidak sah."
 ErrClusterBackupID: "ID sandaran kluster tidak sah."
-ErrClusterBackupEngineMismatch: "Enjin pangkalan data dalam sandaran tidak sepadan dengan aplikasi yang dipilih."
+ErrClusterBackupEngineMismatch: "Enjin pangkalan data dalam sandaran tidak sepadan dengan jenis pangkalan data yang dipilih."
 ErrClusterBackupSelectFile: "Pilih fail sandaran kluster (.tar.gz)."
 ErrClusterBackupFileInaccessible: "Fail sandaran kluster tidak dapat diakses."
 ErrClusterBackupRegularFile: "Sandaran kluster mestilah fail biasa."
@@ -935,8 +938,7 @@ ErrClusterRestoreRedisCatalogPersistence: "Pemulihan Redis memerlukan konfiguras
 ErrClusterRestoreRedisCatalogRDB: "Pemulihan syot kilat Redis memerlukan konfigurasi RDB daripada templat katalog aplikasi."
 ErrClusterRestoreMySQLCredentials: "Bukti kelayakan pentadbir MySQL yang dipulihkan tidak dapat disahkan. Gunakan bukti kelayakan yang sah semasa sandaran dicipta."
 ErrClusterRestoreCredentialsInvalid: "Tetapan bukti kelayakan pemulihan tidak sah."
-ErrClusterRestoreCredentialsPending: "Data sandaran telah dipulihkan. Kemas kini bukti kelayakan masih belum selesai."
-ErrClusterRestoreCredentialsNotPending: "Tiada kemas kini bukti kelayakan yang belum selesai untuk pemulihan ini."
+ErrClusterRestoreIncomplete: "Pemulihan kluster belum selesai. Semak log tugas pemulihan."
 ErrClusterRestoreReplicationCredentials: "Bukti kelayakan replikasi tidak dapat digunakan atau disahkan."
 ErrClusterRestoreEngineVersion: "Versi enjin pangkalan data {{ .current }} tidak sepadan dengan versi sandaran {{ .expected }}."
 ErrClusterRestoreDatabaseNotReady: "Pangkalan data yang dipulihkan tidak bersedia"

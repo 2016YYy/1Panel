@@ -133,6 +133,7 @@ ErrContainerMsg: 'کانتینر {{ .name }} غیرعادی است؛ لاگ‌ه
 ErrAppBackup: 'پشتیبان‌گیری از برنامه ناموفق بود: {{ .name }} {{ .err }}'
 ErrVersionTooLow: 'نسخه 1Panel برای به‌روزرسانی فروشگاه برنامه بسیار پایین است'
 ErrAppNameExist: 'نام برنامه از قبل وجود دارد'
+ErrClusterInstallNameInUse: "این نام در سرور انتخاب‌شده استفاده می‌شود. نام دیگری برای عضو خوشه انتخاب کنید."
 ErrAppInstallNameExist: 'نام نصب برنامه {{ .name }} از قبل وجود دارد'
 AppStoreIsSyncing: 'فروشگاه برنامه در حال همگام‌سازی است؛ بعداً دوباره تلاش کنید'
 ErrGetCompose: 'خواندن docker-compose.yml ناموفق بود: {{ .detail }}'
@@ -513,6 +514,7 @@ TaskImport: "واردات"
 TaskExport: "خروجی"
 Website: 'وب‌سایت'
 App: 'برنامه'
+TaskClusterMemberOperation: "{{ .operation }} عضو خوشه [{{ .name }}]"
 Runtime: 'محیط اجرا'
 Database: 'پایگاه داده'
 ConfigFTP: 'ایجاد کاربر FTP {{ .name }}'
@@ -874,10 +876,11 @@ ErrClusterUpgradeLayout: "پیکربندی ارتقا با کانتینر در �
 ErrClusterUpgradePersistence: "ماندگاری داده‌های نمونهٔ اصلی Redis آماده نیست. پیش از تلاش دوباره، تنظیمات ماندگاری و وضعیت دیسک را بررسی کنید."
 ErrClusterUpgradeRecoveryRequired: "ممکن است داده‌های عضو خوشه در جریان ارتقای ناموفق تغییر کرده باشند. پیش از ازسرگیری سرویس، نسخهٔ پشتیبان تأییدشده را به‌عنوان خوشه‌ای جدید بازیابی کنید."
 ErrClusterUpgradeTarget: "نسخهٔ عضو خوشه تغییر کرده یا نسخهٔ مقصد دیگر برای ارتقا مناسب نیست. برنامهٔ ارتقا را تازه‌سازی کنید."
+TaskClusterImageInUse: "تصویر در حال استفاده است و حذف نشد."
 ErrClusterUpgradeImageCleanup: "ارتقا انجام شد، اما حذف ایمیج قدیمی {{ .name }} ممکن نبود."
 ErrClusterUpgradeImageProbe: "تأیید نسخهٔ {{ .engine }} در تصویر مقصد {{ .image }} ممکن نشد. تصویر و الگوی برنامه را بررسی کنید."
 ErrClusterUpgradeImageVersion: "تصویر مقصد {{ .image }} حاوی نسخهٔ {{ .engine }} {{ .actual }} است، اما ارتقا به {{ .expected }} نیاز دارد. الگوی برنامه را بررسی کنید."
-ErrClusterUpgradeComposePullPolicy: "Docker Compose نمی‌تواند برنامه را فقط با تصویر محلی تأییدشده راه‌اندازی کند. Docker Compose را به‌روزرسانی کنید یا از برچسب ثابت تصویر استفاده کنید."
+ErrClusterUpgradeComposePullPolicy: "Docker Compose نمی‌تواند عضو خوشه را فقط با تصویر محلی تأییدشده راه‌اندازی کند. Docker Compose را به‌روزرسانی کنید یا از یک برچسب ثابت تصویر استفاده کنید."
 ErrClusterArchivePassphraseRequired: "گذرواژهٔ نسخهٔ پشتیبان را وارد کنید."
 ErrClusterArchiveFormat: "قالب این فایل نسخهٔ پشتیبان خوشه پشتیبانی نمی‌شود."
 ErrClusterArchiveTruncated: "فایل نسخهٔ پشتیبان خوشه ناقص است."
@@ -891,7 +894,7 @@ ErrClusterArchivePayload: "داده‌های نسخهٔ پشتیبان با فر
 ErrClusterArchiveChecksum: "مقدار چک‌سام داده‌های نسخهٔ پشتیبان خوشه مطابقت ندارد."
 ErrClusterArchiveImportHeader: "سرآیند درخواست وارد کردن نسخهٔ پشتیبان خوشه نامعتبر است."
 ErrClusterBackupID: "شناسهٔ نسخهٔ پشتیبان خوشه نامعتبر است."
-ErrClusterBackupEngineMismatch: "موتور پایگاه دادهٔ نسخهٔ پشتیبان با برنامهٔ انتخاب‌شده مطابقت ندارد."
+ErrClusterBackupEngineMismatch: "موتور پایگاه داده در نسخهٔ پشتیبان با نوع پایگاه دادهٔ انتخاب‌شده مطابقت ندارد."
 ErrClusterBackupSelectFile: "یک فایل پشتیبان خوشه با پسوند ‎.tar.gz انتخاب کنید."
 ErrClusterBackupFileInaccessible: "فایل پشتیبان خوشه در دسترس نیست."
 ErrClusterBackupRegularFile: "نسخهٔ پشتیبان خوشه باید یک فایل عادی باشد."
@@ -936,8 +939,7 @@ ErrClusterRestoreRedisCatalogPersistence: "بازیابی Redis به تنظیم�
 ErrClusterRestoreRedisCatalogRDB: "بازیابی تصویر لحظه‌ای Redis به تنظیمات RDB از الگوی فهرست برنامه‌ها نیاز دارد."
 ErrClusterRestoreMySQLCredentials: "اعتبارسنجی اطلاعات ورود مدیر MySQL بازیابی‌شده انجام نشد. از اطلاعات ورود معتبر در زمان ایجاد نسخهٔ پشتیبان استفاده کنید."
 ErrClusterRestoreCredentialsInvalid: "تنظیمات اطلاعات ورود برای بازیابی نامعتبر است."
-ErrClusterRestoreCredentialsPending: "داده‌های نسخهٔ پشتیبان بازیابی شده‌اند. به‌روزرسانی اطلاعات ورود در انتظار انجام است."
-ErrClusterRestoreCredentialsNotPending: "برای این بازیابی هیچ به‌روزرسانی در انتظاری برای اطلاعات ورود وجود ندارد."
+ErrClusterRestoreIncomplete: "بازیابی خوشه کامل نشده است. گزارش‌های وظیفهٔ بازیابی را بررسی کنید."
 ErrClusterRestoreReplicationCredentials: "اعمال یا اعتبارسنجی اطلاعات ورود تکثیر ممکن نبود."
 ErrClusterRestoreEngineVersion: "نسخهٔ {{ .current }} موتور پایگاه داده با نسخهٔ {{ .expected }} نسخهٔ پشتیبان مطابقت ندارد."
 ErrClusterRestoreDatabaseNotReady: "پایگاه دادهٔ بازیابی‌شده آماده نشد"

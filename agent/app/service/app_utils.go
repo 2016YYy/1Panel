@@ -13,6 +13,7 @@ import (
 	"path"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -44,6 +45,8 @@ import (
 	"github.com/1Panel-dev/1Panel/agent/utils/xpack"
 	"github.com/compose-spec/compose-go/v2/types"
 	"github.com/docker/docker/api/types/container"
+	"github.com/docker/docker/api/types/image"
+	"github.com/docker/docker/errdefs"
 	"github.com/pkg/errors"
 	"github.com/sirupsen/logrus"
 	"github.com/subosito/gotenv"
@@ -58,7 +61,16 @@ var (
 	Delete DatabaseOp = "delete"
 )
 
-func checkPort(key string, params map[string]interface{}) (int, error) {
+type ClusterPortConflict struct {
+	Port          int    `json:"port"`
+	AppInstallIDs []uint `json:"appInstallIDs"`
+}
+
+func (e *ClusterPortConflict) Error() string {
+	return buserr.WithDetail("ErrPortInUsed", e.Port, nil).Error()
+}
+
+func checkPort(key string, params map[string]interface{}, cluster bool) (int, error) {
 	port, ok := params[key]
 	if ok {
 		portN := 0
@@ -77,6 +89,13 @@ func checkPort(key string, params map[string]interface{}) (int, error) {
 
 		oldInstalled, _ := appInstallRepo.ListBy(context.Background(), appInstallRepo.WithPort(portN))
 		if len(oldInstalled) > 0 {
+			if cluster && portN > 0 && portN <= 65535 {
+				conflict := &ClusterPortConflict{Port: portN, AppInstallIDs: make([]uint, 0, len(oldInstalled))}
+				for _, install := range oldInstalled {
+					conflict.AppInstallIDs = append(conflict.AppInstallIDs, install.ID)
+				}
+				return portN, conflict
+			}
 			var apps []string
 			for _, install := range oldInstalled {
 				apps = append(apps, install.App.Name)
@@ -377,7 +396,9 @@ func deleteAppInstall(deleteReq request.AppInstallDelete) error {
 				if scriptErr := runScript(t, &install, "uninstall"); scriptErr != nil {
 					cleanupFailed = true
 					if !deleteReq.ForceDelete {
-						_, _ = compose.Up(install.GetComposePath())
+						if !constant.IsClusterApp(install.App.Key) || guardClusterStart(install) == nil {
+							_, _ = compose.Up(install.GetComposePath())
+						}
 						return scriptErr
 					}
 				}
@@ -386,12 +407,20 @@ func deleteAppInstall(deleteReq request.AppInstallDelete) error {
 				t.LogSuccess(logStr)
 			}
 			if deleteReq.DeleteImage {
-				content, err := op.GetContent(install.GetEnvPath())
-				if err != nil {
-					return err
-				}
-				if err = deleteAppImagesByCompose(t, content, []byte(install.DockerCompose), nil); err != nil {
-					return err
+				if constant.IsClusterApp(install.App.Key) {
+					if !cleanupFailed {
+						if err := deleteClusterUninstallImages(t, install); err != nil {
+							t.LogFailedWithOps(task.TaskDelete, i18n.GetMsgByKey("Image"), err)
+						}
+					}
+				} else {
+					content, err := op.GetContent(install.GetEnvPath())
+					if err != nil {
+						return err
+					}
+					if err := deleteAppImagesByCompose(t, content, []byte(install.DockerCompose), nil); err != nil {
+						return err
+					}
 				}
 			}
 		}
@@ -527,6 +556,106 @@ func deleteAppInstall(deleteReq request.AppInstallDelete) error {
 type appImageID struct {
 	name string
 	id   string
+}
+
+func deleteClusterUninstallImages(t *task.Task, install model.AppInstall) error {
+	envContent, err := os.ReadFile(install.GetEnvPath())
+	if err != nil {
+		return err
+	}
+	images, err := docker.GetImagesFromDockerCompose(envContent, []byte(install.DockerCompose))
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(t.TaskCtx, time.Minute)
+	defer cancel()
+	cli, err := docker.NewDockerClientWithContext(ctx)
+	if err != nil {
+		return err
+	}
+	defer cli.Close()
+
+	names := make(map[string]string, len(images))
+	ids := make([]string, 0, len(images))
+	for _, name := range images {
+		img, err := cli.ImageInspect(ctx, name)
+		if errdefs.IsNotFound(err) {
+			continue
+		}
+		if err != nil {
+			t.LogFailedWithErr(name, err)
+			continue
+		}
+		if _, seen := names[img.ID]; img.ID == "" || seen {
+			continue
+		}
+		names[img.ID] = name
+		ids = append(ids, img.ID)
+	}
+
+	results, err := RemoveUnusedAppImages(ctx, cli, ids)
+	for _, result := range results {
+		name := names[result.ID]
+		switch {
+		case result.InUse:
+			t.Logf("[%s] %s", name, i18n.GetMsgByKey("TaskClusterImageInUse"))
+		case result.Err != nil:
+			t.LogFailedWithOps(task.TaskDelete, name, result.Err)
+		default:
+			t.LogSuccessWithOps(task.TaskDelete, name)
+		}
+	}
+	return err
+}
+
+type appImageCleanupClient interface {
+	ContainerList(context.Context, container.ListOptions) ([]container.Summary, error)
+	ImageRemove(context.Context, string, image.RemoveOptions) ([]image.DeleteResponse, error)
+}
+
+type AppImageRemoval struct {
+	ID    string
+	InUse bool
+	Err   error
+}
+
+// RemoveUnusedAppImages retains any image referenced by a running or stopped container.
+func RemoveUnusedAppImages(ctx context.Context, cli appImageCleanupClient, imageIDs []string) ([]AppImageRemoval, error) {
+	if len(imageIDs) == 0 {
+		return nil, nil
+	}
+	listOptions := container.ListOptions{All: true}
+	containers, err := cli.ContainerList(ctx, listOptions)
+	if err != nil {
+		return nil, err
+	}
+	referenced := make(map[string]bool, len(containers))
+	for _, item := range containers {
+		referenced[item.ImageID] = true
+	}
+	results := make([]AppImageRemoval, 0, len(imageIDs))
+	for _, id := range imageIDs {
+		if err := ctx.Err(); err != nil {
+			return results, err
+		}
+		if referenced[id] {
+			results = append(results, AppImageRemoval{ID: id, InUse: true})
+			continue
+		}
+		_, err := cli.ImageRemove(ctx, id, image.RemoveOptions{Force: false})
+		if errdefs.IsConflict(err) {
+			current, listErr := cli.ContainerList(ctx, listOptions)
+			if listErr == nil && slices.ContainsFunc(current, func(item container.Summary) bool { return item.ImageID == id }) {
+				results = append(results, AppImageRemoval{ID: id, InUse: true})
+				continue
+			}
+		}
+		if errdefs.IsNotFound(err) {
+			err = nil
+		}
+		results = append(results, AppImageRemoval{ID: id, Err: err})
+	}
+	return results, nil
 }
 
 func getAppImageIDsByCompose(client docker.Client, envContent, composeContent []byte) ([]appImageID, error) {
@@ -1180,8 +1309,11 @@ func checkContainerNameIsExist(containerName, appDir string) (bool, error) {
 	return false, nil
 }
 
-func upApp(task *task.Task, appInstall *model.AppInstall, pullImages, useLifecycleScripts, waitForCluster bool) error {
+func upApp(task *task.Task, appInstall *model.AppInstall, pullImages, useLifecycleScripts, waitForCluster bool, beforeStart func(*model.AppInstall, *task.Task) error) error {
 	logStr := fmt.Sprintf("%s %s", i18n.GetMsgByKey("Run"), i18n.GetMsgByKey("App"))
+	if constant.IsClusterApp(appInstall.App.Key) {
+		logStr = appInstanceTaskName(*appInstall, "Run")
+	}
 	upProject := func(appInstall *model.AppInstall) (err error) {
 		var (
 			out    string
@@ -1190,7 +1322,11 @@ func upApp(task *task.Task, appInstall *model.AppInstall, pullImages, useLifecyc
 		if useLifecycleScripts {
 			return runScript(task, appInstall, "start")
 		}
-		if pullImages && appInstall.App.Type != "php" {
+		if constant.IsClusterApp(appInstall.App.Key) {
+			if err := compose.PullComposeImages(appInstall.GetComposePath(), pullImages, task); err != nil {
+				return err
+			}
+		} else if pullImages && appInstall.App.Type != "php" {
 			envByte, err := files.NewFileOp().GetContent(appInstall.GetEnvPath())
 			if err != nil {
 				return err
@@ -1238,6 +1374,11 @@ func upApp(task *task.Task, appInstall *model.AppInstall, pullImages, useLifecyc
 				}
 			}
 		}
+		if beforeStart != nil {
+			if err := beforeStart(appInstall, task); err != nil {
+				return err
+			}
+		}
 		task.Log(logStr)
 		out, err = compose.Up(appInstall.GetComposePath())
 		if err != nil {
@@ -1269,6 +1410,9 @@ func upApp(task *task.Task, appInstall *model.AppInstall, pullImages, useLifecyc
 	if !useLifecycleScripts {
 		task.LogSuccess(logStr)
 	}
+	if appInstall.RestorePending {
+		return nil
+	}
 	appInstall.Status = constant.StatusRunning
 	_ = appInstallRepo.UpdateStatus(appInstall, false)
 	return nil
@@ -1279,7 +1423,7 @@ func rebuildApp(appInstall model.AppInstall, taskID string, onFailure func(error
 	if err := appInstallRepo.Save(context.Background(), &appInstall); err != nil {
 		return err
 	}
-	buildTask, err := task.NewTaskWithOps(appInstall.Name, task.TaskBuild, task.TaskScopeApp, taskID, appInstall.ID)
+	buildTask, err := newAppInstanceTask(appInstall, task.TaskBuild, taskID)
 	if err != nil {
 		return handleErr(appInstall, err, "")
 	}
@@ -1302,11 +1446,11 @@ func rebuildApp(appInstall model.AppInstall, taskID string, onFailure func(error
 			}
 			return nil
 		}
-		t.Log(task.GetTaskName(appInstall.Name, "Stop", task.TaskScopeApp))
+		t.Log(appInstanceTaskName(appInstall, "Stop"))
 		if err := runCompose("down", compose.Down); err != nil {
 			return err
 		}
-		t.Log(task.GetTaskName(appInstall.Name, "Run", task.TaskScopeApp))
+		t.Log(appInstanceTaskName(appInstall, "Run"))
 		if err := runCompose("up", compose.Up); err != nil {
 			return err
 		}
@@ -1566,6 +1710,9 @@ func doNotNeedSync(installed model.AppInstall) bool {
 }
 
 func synAppInstall(containers map[string]container.Summary, appInstall *model.AppInstall, force bool) {
+	if appInstall.RestorePending {
+		return
+	}
 	oldStatus := appInstall.Status
 	oldContainerName := appInstall.ContainerName
 	if appInstall.App.Key == "vllm" && !strings.Contains(appInstall.ContainerName, ",") {

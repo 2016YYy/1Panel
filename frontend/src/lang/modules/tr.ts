@@ -2547,6 +2547,11 @@ const message = {
         goSettings: 'Ayarlara git',
     },
     benchmarkOverview: {
+        pointDifferences: 'Test noktaları arasındaki farklar',
+        legacyPoints: 'Bu eski raporda yük testi noktaları bulunmuyor. Sonuçları ayrı raporda görebilirsiniz.',
+        selectTwo: 'İki farklı rapor seçin.',
+        compareReports: 'Raporları karşılaştır',
+        noCommonPoint: 'Karşılaştırma için her iki raporda da aynı yük altında geçerli sonuçlar olmalıdır.',
         comparison: 'Senaryo ve eşzamanlılık karşılaştırması',
         comparisonHelp: 'Seçtiğiniz kombinasyonun metriklerini görmek için senaryoyu ve eşzamanlılık düzeyini seçin.',
         dataComparison: 'Veri karşılaştırması',
@@ -2971,6 +2976,7 @@ const message = {
         exportHelper: 'Seçilen imajları tek bir tar dosyasına aktarır.',
     },
     cronjob: {
+        skippedCount: 'Atlanan zamanlanmış çalıştırma sayısı',
         websiteGroupDynamicHelper:
             'Bir gruptaki “Tümü” seçeneği grup üyeliğindeki değişiklikleri izler; tek tek seçilen siteler sabit bir liste olarak kaydedilir.',
         websiteSelectionMissing: 'Kullanılamayan seçim',
@@ -8787,19 +8793,19 @@ const message = {
             restoreOriginalWarning:
                 'Veritabanı bağlantıları kesilir. Özgün küme yedekteki duruma döner ve replikalar yeniden eşitlenir.',
             restoreOriginalConfirm: 'Üzerine yazmayı onaylamak için {0} küme adını girin.',
-            restoreCredentials:
-                'Yedek oluşturulduğu sırada geçerli olan yönetici ve replikasyon kimlik bilgilerini girin. Replikasyon kimlik bilgilerini değiştirmek için yeni bir replikasyon kullanıcısı ve parolası girin.',
-            restoreCredentialAtBackup: 'Yedekleme sırasındaki {0}',
-            restoreSetNewAdminPassword: 'Yeni yönetici parolası belirle',
             restoreNewAdminPassword: 'Yeni yönetici parolası',
-            restoreReplaceReplicationCredentials: 'Replikasyon kimlik bilgilerini değiştir',
             restoreNewReplicationUser: 'Yeni replikasyon kullanıcısı',
             restoreNewReplicationPassword: 'Yeni replikasyon parolası',
-            restoreRetryCredentials: 'Kimlik bilgilerini güncellemeyi yeniden dene',
-            restoreRetryCredentialsHelp:
-                'Veriler geri yüklendi. Geri yükleme sırasında güncellemeyi seçtiğiniz kimlik bilgilerini yeniden girin.',
+            restoreReplicationUserFormat: 'ASCII harfleri, rakam veya _ kullanın. İlk karakter harf veya _ olmalı.',
+            restoreReplicationUserReserved: 'Bu kullanıcı adı ayrılmıştır.',
+            restoreCredentialPasswordFormat:
+                'Parola en fazla 512 UTF-8 baytı içerebilir ve kontrol karakteri içeremez.',
             archiveImportHint:
-                'Uygulama yüksek kullanılabilirliği ile oluşturulan .tar.gz küme yedeğini seçin. Şifrelenmişse orijinal parolayı girin.',
+                'Yalnızca Uygulama Yüksek Erişilebilirliği bölümünde oluşturulan .tar.gz küme yedekleri desteklenir. Arşiv manifest.json dosyasını içermelidir.',
+            archiveImportCrossServerHint:
+                'Başka sunucularda oluşturulan yedekler içe aktarılabilir ve içe aktarma düğümünde yeni kümeler olarak geri yüklenebilir. Bu düğüm, yedeğin veritabanı türünü ve sürümünü desteklemelidir.',
+            archiveImportPasswordHint: 'Şifrelenmiş yedeği geri yüklerken yedeğin orijinal parolasını girin.',
+            validateArchive: 'Yedeği doğrula',
             backupDataSize: 'Veri Boyutu',
             appStoreOnly: 'Bu uygulamayı Uygulama Yüksek Erişilebilirliği bölümünde kurun ve yükseltin.',
             noMatchingReplicaVersion: 'Bu düğümde birincil sunucuyla aynı sürümde bir replika şablonu yok.',
@@ -8862,11 +8868,13 @@ const message = {
             noParameters: 'Görüntülenecek parametre yok',
             lagSeconds: 'Çoğaltma gecikmesi (saniye)',
             offsetBytes: 'Çoğaltma konumu (bayt)',
+            memberOperationConfirm: '“{0}” küme üyesinde “{1}” işlemi uygulansın mı?',
             taskQueued: 'Görev kabul edildi',
             removeRecord: 'Kaydı Sil',
             removeClusterRecordNotice: 'Bu işlem küme kaydını kaldırır.',
             removeMemberRecordNotice: 'Bu işlem üye kaydını kaldırır.',
-            deleteImageHelper: 'Kümeyle ilişkili imajları silin. Silme başarısız olursa görev devam eder.',
+            deleteImageHelper:
+                'Bu küme üyesinin imajlarını bulunduğu düğümden kaldırır. Konteynerlerin hâlâ kullandığı imajlar atlanır. Temizleme başarısız olursa kaldırma işlemi devam eder.',
             deleteClusterBackups: 'Bu Kümenin Yedeklerini Sil',
             deleteClusterBackupsHelper:
                 'Kaldırma başarıyla tamamlandığında, yükseltme öncesi yedekler dahil bu kümenin tüm yedekleri silinir.',
