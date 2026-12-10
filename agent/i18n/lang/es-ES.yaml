@@ -106,6 +106,7 @@ ErrBackupCheck: 'Conexión de respaldo falló: {{ .err }}'
 ErrBackupLocalDelete: 'No se puede eliminar cuentas de respaldo locales'
 ErrBackupLocalCreate: 'No se pueden crear cuentas de respaldo locales'
 ErrAlertConfigInUse: 'La configuración de alertas está en uso y no se puede eliminar'
+ErrClusterBackupPlanAlertUnavailable: "No se pudo acceder a los canales de alerta del nodo principal. Compruebe la versión y el estado del Agent."
 ErrAlertConfigPhoneExist: 'El numero de telefono ya existe'
 
 # aplicación
@@ -198,6 +199,8 @@ ErrFileIsExist: 'El archivo o carpeta ya existe'
 ErrFileUpload: '{{ .name }} falló al subir archivo {{ .detail }}'
 ErrFileDownloadDir: 'No se admite la descarga de carpetas'
 ErrFileSharePath: 'Ruta no válida o el destino no es un archivo'
+ErrFileShareTargetConfirmation: "Confirma el archivo de destino antes de crear el enlace"
+ErrFileShareUnavailable: "El archivo compartido no está disponible"
 ErrFileShareInvalid: 'Enlace de uso compartido no válido o caducado'
 ErrFileShareExpired: 'El enlace de uso compartido ha caducado'
 ErrFileSharePassword: 'Contraseña de uso compartido incorrecta'
@@ -503,6 +506,9 @@ AgentPluginUninstall: 'Desinstalar complemento'
 TaskRestart: 'Reiniciar'
 TaskProtect: 'Proteger'
 TaskBackup: 'Respaldar'
+ClusterBackupPlanAlertType: "Copia de seguridad del clúster"
+ClusterBackupPlanWarningTitle: "{{ .name }} terminó con advertencias"
+ClusterBackupPlanWarningAlert: "El plan de copia de seguridad {{ .name }} terminó con advertencias en {{ .node }} ({{ .ip }}). Consulte el informe del plan."
 TaskRecover: 'Recuperar'
 TaskRollback: 'Revertir'
 TaskPull: 'Descargar'
@@ -908,6 +914,11 @@ ErrClusterBackupPostgresReplicationCredentials: "Las credenciales de replicació
 ErrClusterBackupRedisNotPrimary: "La instancia de Redis no es la instancia principal."
 ErrClusterBackupRedisVersion: "No se puede determinar la versión de Redis."
 ErrClusterBackupUnsupportedEngine: "Este motor de base de datos no admite copias de seguridad del clúster."
+ErrClusterBackupStorageAccount: "La cuenta de copia de seguridad compartida no está disponible o no admite copias de clúster."
+ErrClusterBackupStorageLocation: "La ubicación de la copia del clúster no es válida o ha cambiado."
+ErrClusterBackupStorageUpload: "No se pudo subir la copia de seguridad del clúster."
+ErrClusterBackupStorageDownload: "No se pudo descargar la copia del clúster desde el almacenamiento."
+ErrClusterBackupStorageDelete: "No se pudo eliminar la copia del clúster del almacenamiento."
 ErrClusterCommandFailed: "No se pudo ejecutar {{ .name }}"
 ErrClusterPasswordRequestInvalid: "La solicitud de cambio de contraseña del clúster no es válida."
 ErrClusterPasswordMemberUnavailable: "El miembro de la base de datos ha cambiado o su contenedor no está en ejecución."

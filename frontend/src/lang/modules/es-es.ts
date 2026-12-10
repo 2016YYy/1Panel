@@ -1316,7 +1316,8 @@ const message = {
             shmSize: 'Tamaño de la memoria compartida',
             shmSizeHelper:
                 'Limita el tamaño de /dev/shm, donde los procesos de vLLM comparten datos. Deje el campo vacío para usar el valor predeterminado de Docker.',
-            shmSizeUnavailable: 'El modo IPC actual no permite configurar por separado el tamaño de la memoria compartida.',
+            shmSizeUnavailable:
+                'El modo IPC actual no permite configurar por separado el tamaño de la memoria compartida.',
             shmSizeInvalid: 'Introduzca un tamaño positivo válido.',
             hostSharedMemory: 'Se usa la memoria compartida del host',
             deploymentAlias: 'Alias de la instancia',
@@ -3013,6 +3014,11 @@ const message = {
         changeStatus: 'Cambiar estado',
         disableMsg: 'Esto detendrá la ejecución automática de la tarea programada. ¿Desea continuar?',
         enableMsg: 'Esto permitirá la ejecución automática de la tarea programada. ¿Desea continuar?',
+        clusterBackup: 'Copia de seguridad del clúster',
+        clusterBackupImportHelper:
+            'El destino se identifica por el tipo de base de datos y el nombre del clúster. Las tareas importadas quedan desactivadas. Vuelva a configurar la contraseña del archivo y las alertas si las necesita.',
+        batchOperationFailed: 'No se pudo completar la operación para: {0}',
+        batchPartialFailure: 'No se pudo completar la operación para algunas tareas: {0}',
         taskType: 'Tipo',
         nextTime: 'Próximas 5 ejecuciones',
         record: 'Registros',
@@ -3121,6 +3127,8 @@ const message = {
         cleanData: 'Limpiar datos',
         cleanRemoteData: 'Eliminar datos remotos',
         cleanDataHelper: 'Elimina el archivo de respaldo generado por esta tarea.',
+        cleanClusterBackupRuns:
+            '¿Vaciar el historial de ejecución de este plan? Se conservarán los archivos de respaldo.',
         noLogs: 'Aún no hay salida de tareas...',
         errPath: '¡Error en la ruta de respaldo [{0}], no se puede descargar!',
         websiteStartStop: 'Iniciar/detener sitio web',
@@ -3771,6 +3779,9 @@ const message = {
         shareMaxDownloadsHint: '0 significa sin límite',
         shareGenerate: 'Crear enlace',
         shareRegenerate: 'Volver a compartir',
+        shareTargetPath: 'Ruta real de destino',
+        shareTargetConfirm:
+            'Confirma la ruta indicada. El enlace compartido seguirá usando esta ruta aunque cambie el destino del enlace simbólico. Para compartir otro destino, cancela el enlace actual y crea uno nuevo.',
         shareClose: 'Cerrar',
         shareCancel: 'Cancelar uso compartido',
         shareCancelConfirm: '¿Seguro que quieres cancelar este uso compartido de archivo?',
@@ -4866,7 +4877,6 @@ const message = {
         dnsRecordCreate: 'Añadir registro',
         dnsRecordNoAccount:
             'No se encontró ningún proveedor DNS compatible. Añada primero un proveedor Cloudflare, AliYun, AWS Route53 o TencentCloud.',
-        dnsRecordHostHelper: "Use {'@'} para el dominio raíz",
         dnsRecordUseIP: 'Usar IP',
         dnsRecordUseIPMismatch: 'La dirección del sistema "{0}" no es una IP válida para este tipo de registro.',
         dnsRecordUseIPEmpty: 'La IP del servidor no está configurada. Configúrela primero en los ajustes del panel.',
@@ -8789,6 +8799,19 @@ const message = {
             dir: 'Directorio local',
         },
         cluster: {
+            planNextRun: 'Próxima ejecución',
+            planScheduleCustomHelp:
+                'Utiliza una expresión cron de cinco campos como {0} o un intervalo como {1} o {2}.',
+            planAlertNoTargets: 'No hay planes de copia de seguridad de clústeres disponibles para crear una alerta.',
+            planAlertNoChannels: 'No hay canales de notificación de alertas disponibles.',
+            planAlertUpgradeRequired:
+                'Actualice Core para crear alertas de copia de seguridad de clústeres desde esta página.',
+            planAlertUnavailable: 'No se pueden cargar los canales de alerta del nodo principal en este momento.',
+            planPasswordKeep: 'Deje el campo en blanco para conservar la contraseña guardada.',
+            planPasswordClear: 'Borrar la contraseña guardada',
+            planUploadWarning: 'Completado con advertencias',
+            planBackupResponseInvalid:
+                'No se pudieron cargar las copias de seguridad del plan. Compruebe que el Core del panel esté actualizado y vuelva a intentarlo.',
             cluster: 'Alta disponibilidad de aplicaciones',
             name: 'Nombre del clúster',
             addCluster: 'Añadir clúster',
