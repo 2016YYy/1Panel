@@ -2692,18 +2692,18 @@ const message = {
         batchUpgradeWaiting: 'Queued',
         batchUpgradeRunning: 'Upgrading',
         batchUpgradeSubmitted: 'Upgrade task submitted',
-        imageCheckUpdateProxyRequired:
-            'Para comprobar actualizaciones de imágenes en el entorno actual, configura primero un servidor proxy.',
         imageCheckUpdateConfigureProxy: 'Configurar',
         imageCheckUpdateAvailableVersion: 'Versión disponible «{version}»',
         imageCheckUpdateContentChanged: '(el contenido de la imagen ha cambiado)',
+        currentTagChanged: 'La etiqueta actual ha cambiado. Otras versiones sin comprobar.',
+        currentTagUnchanged: 'Etiqueta actual sin cambios. Otras versiones sin comprobar.',
+        imageMirrorDiffers: 'La imagen difiere de la etiqueta del espejo. Versión de origen sin confirmar.',
+        imageMirrorMatches: 'La imagen coincide con la etiqueta del espejo. Versión de origen sin confirmar.',
+        imageUpdateUnknown: 'Falló la comprobación. Estado de actualización desconocido.',
         imageCheckUpdates: 'Buscar actualizaciones de imágenes',
         imageCheckUpdateNow: 'Comprobar ahora',
         imageCheckUpdateSchedule: 'Comprobación programada',
         imageCheckUpdateDisable: 'Desactivar comprobación programada',
-        imageCheckUpdateStarted: 'Buscando actualizaciones de las imágenes de todos los contenedores de este nodo',
-        imageCheckUpdateResult:
-            'Comprobación finalizada: comprobados {checked}, actualizables {updates}, fallidos {failed}, omitidos {skipped}',
 
         createByCommand: 'Crear por comando',
         importContainerBackupTip: 'Importar archivo de copia de seguridad de contenedor, solo se admite .tar.gz',
@@ -4812,13 +4812,36 @@ const message = {
         webUIConfig:
             'No hay dirección de acceso predeterminada. Configúrela en los parámetros de la app o en la configuración del panel.',
         toLink: 'Abrir',
-        customAppHelper: 'Antes de instalar un paquete personalizado, asegúrese de no tener apps instaladas.',
+        customAppHelper:
+            'Antes de activar o desactivar el repositorio personalizado o cambiar su origen, elimina de este nodo los entornos de ejecución y las aplicaciones no locales instaladas.',
         forceUninstall: 'Desinstalar forzadamente',
         syncCustomApp: 'Sincronizar app personalizada',
         ignoreAll: 'Ignorar todas las versiones siguientes',
         ignoreVersion: 'Ignorar versión especificada',
         specifyIP: 'Vincular IP de host',
         specifyIPHelper: 'Establece la dirección/red del host para el puerto (si no sabe, no rellene)',
+        storeSettings: {
+            title: 'Configuración de la tienda de aplicaciones',
+            enabled: '{0} de {1} opciones activadas',
+            upgrade: 'Actualizaciones',
+            uninstall: 'Limpieza al desinstalar',
+            install: 'Instalación y sincronización',
+            repository: 'Repositorios e imágenes',
+            upgradeBackup:
+                'Marca por defecto la copia de seguridad para poder restaurar la aplicación tras actualizarla.',
+            upgradeDeleteImage:
+                'Marca por defecto la eliminación de imágenes antiguas al actualizar para liberar espacio.',
+            uninstallDeleteBackup:
+                'Marca por defecto la eliminación de las copias de seguridad al desinstalar la aplicación.',
+            uninstallDeleteImage:
+                'Marca por defecto la eliminación de las imágenes de contenedor al desinstalar la aplicación.',
+            installAllowPort: 'Permite por defecto el acceso externo a los puertos de la aplicación al instalarla.',
+            localSync:
+                'Al sincronizar las aplicaciones locales en el nodo principal, cada nodo secundario sincroniza también sus aplicaciones locales.',
+            customStore: 'Usa un repositorio local o remoto como fuente de la tienda de aplicaciones.',
+            imagePrefix:
+                'Aplica el prefijo configurado a las referencias de imágenes en el archivo Compose de la aplicación.',
+        },
         uninstallDeleteBackup: 'Desinstalar - Eliminar respaldo',
         uninstallDeleteImage: 'Desinstalar - Eliminar imagen',
         upgradeBackup: 'Respaldar app antes de actualizar',
