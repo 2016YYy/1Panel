@@ -7,6 +7,16 @@ import { deepCopy } from '@/utils/misc';
 import { networkStream } from './network-stream';
 import i18n from '@/lang';
 // device
+export const getDeviceLanguage = () =>
+    http.get<Toolbox.DeviceLanguage>('/toolbox/device/language', {}, { timeout: TimeoutEnum.T_60S });
+export const getDeviceLanguageOptions = () =>
+    http.get<string[]>('/toolbox/device/language/options', {}, { timeout: TimeoutEnum.T_60S });
+export const applyDeviceLanguage = (
+    action: 'switch' | 'install',
+    value: string,
+    confirmedOverrides?: Record<string, string>,
+) => http.post(`/toolbox/device/language/${action}`, { value, confirmedOverrides }, TimeoutEnum.T_10M);
+
 export const getDeviceBase = () => {
     return http.post<Toolbox.DeviceBaseInfo>(`/toolbox/device/base`, {}, TimeoutEnum.T_60S);
 };
@@ -153,7 +163,7 @@ export const checkNetwork = (params: Toolbox.NetworkCheck, signal: AbortSignal, 
         signal,
         errorMessageMode: 'manual',
         ...(stream && {
-            headers: { Accept: 'text/event-stream' },
+            headers: { Accept: 'text/event-stream', 'X-Network-Stream': 'delta' },
             onDownloadProgress: ({ event }) => {
                 const xhr = event?.target;
                 if (xhr?.getResponseHeader('Content-Type')?.includes('text/event-stream')) consume(xhr.responseText);

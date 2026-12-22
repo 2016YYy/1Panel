@@ -711,6 +711,7 @@
         <Decompress ref="deCompressRef" @close="search" @task-change="handleFileTaskChange('decompress', $event)" />
         <CodeEditor ref="codeEditorRef" @close="search" />
         <FileRename ref="renameRef" @close="search" />
+        <TaskLog ref="backupTaskLogRef" @close="search" />
         <Upload ref="uploadRef" @close="search" />
         <Wget ref="wgetRef" @close="closeWget" />
         <Move ref="moveRef" @close="closeMovePage" @loading="onLoading" />
@@ -761,6 +762,7 @@ import {
     batchGetFileRemarks,
     computeDepthDirSize,
     computeDirSize,
+    createFileBackup,
     fileWgetKeys,
     getFileContent,
     checkFile,
@@ -813,6 +815,7 @@ import BatchRole from './batch-role/index.vue';
 import Preview from './preview/index.vue';
 import TextPreview from './text-preview/index.vue';
 import VscodeOpenDialog from '@/components/vscode-open/index.vue';
+import TaskLog from '@/components/log/task/index.vue';
 import Convert from './convert/index.vue';
 import FileAiSearchDrawer from './ai-search/file-ai-search-drawer.vue';
 import FileShare from './share/index.vue';
@@ -939,6 +942,8 @@ const compressRef = ref();
 const deCompressRef = ref();
 const codeEditorRef = ref();
 const renameRef = ref();
+const backupTaskLogRef = ref<InstanceType<typeof TaskLog> | null>(null);
+const backupStarting = ref(false);
 const uploadRef = ref();
 const wgetRef = ref();
 const moveRef = ref();
@@ -1956,6 +1961,22 @@ const openDetail = (row: File.File) => {
     detailRef.value.acceptParams({ path: row.path });
 };
 
+const startFileBackup = async (row: File.File) => {
+    if (backupStarting.value) {
+        return;
+    }
+    const node = currentNode.value;
+    backupStarting.value = true;
+    try {
+        const { data } = await createFileBackup(row.path);
+        if (node === currentNode.value) {
+            backupTaskLogRef.value?.openWithTaskID(data, true, node);
+        }
+    } finally {
+        backupStarting.value = false;
+    }
+};
+
 const openRecycleBin = () => {
     recycleBinRef.value.acceptParams();
 };
@@ -2098,6 +2119,7 @@ type FileOperationButton = FuTableOperationButton<File.File> & {
 const beforeButtons: FileOperationButton[] = [
     {
         label: i18n.global.t('commons.button.open'),
+        menuGroup: 'access',
         click: open,
         show: (row: File.File) => {
             return row?.isDir || row?.size <= MAX_OPEN_SIZE || isDecompressFile(row);
@@ -2105,6 +2127,7 @@ const beforeButtons: FileOperationButton[] = [
     },
     {
         label: i18n.global.t('file.previewLargeFile'),
+        menuGroup: 'access',
         click: (row: File.File) => {
             const path = row.isSymlink ? row.linkPath : row.path;
             openTextPreview(path, row.name);
@@ -2115,6 +2138,7 @@ const beforeButtons: FileOperationButton[] = [
     },
     {
         label: i18n.global.t('commons.button.download'),
+        menuGroup: 'access',
         click: (row: File.File) => {
             openDownload(row);
         },
@@ -2142,12 +2166,23 @@ const beforeButtons: FileOperationButton[] = [
         permission: true,
         nodeAdmin: true,
         click: openPaste,
-        disabled: () => {
-            return !moveOpen.value;
-        },
+        show: () => moveOpen.value,
+    },
+];
+
+const afterButtons: FileOperationButton[] = [
+    {
+        label: i18n.global.t('commons.button.backup'),
+        menuGroup: 'process',
+        permission: true,
+        nodeAdmin: true,
+        click: (row: File.File) => startFileBackup(row),
+        show: (row) => !row.isDir && !row.isSymlink && row.isRegular !== false,
+        disabled: () => backupStarting.value,
     },
     {
         label: i18n.global.t('file.compress'),
+        menuGroup: 'process',
         permission: true,
         nodeAdmin: true,
         click: (row: File.File) => {
@@ -2157,10 +2192,23 @@ const beforeButtons: FileOperationButton[] = [
     },
     {
         label: i18n.global.t('file.deCompress'),
+        menuGroup: 'process',
         click: openDeCompress,
-        disabled: (row: File.File) => {
-            return !isDecompressFile(row);
-        },
+        show: (row) => isDecompressFile(row),
+    },
+    {
+        label: i18n.global.t('commons.button.delete'),
+        menuGroup: 'delete',
+        type: 'danger',
+        permission: true,
+        nodeAdmin: true,
+        disabled: (row) => row.name === '.1panel_clash',
+        click: delFile,
+        batchClick: batchDelFiles,
+    },
+    {
+        label: i18n.global.t('file.copyDir'),
+        click: copyDir,
     },
     {
         label: i18n.global.t('file.editPermissions'),
@@ -2179,23 +2227,6 @@ const beforeButtons: FileOperationButton[] = [
         click: (row: File.File) => {
             openRemark(row);
         },
-    },
-];
-const afterButtons: FileOperationButton[] = [
-    {
-        label: i18n.global.t('commons.button.delete'),
-        permission: true,
-        nodeAdmin: true,
-        disabled: (row: File.File) => {
-            return row.name == '.1panel_clash';
-        },
-        click: delFile,
-        batchClick: batchDelFiles,
-        divided: true,
-    },
-    {
-        label: i18n.global.t('file.copyDir'),
-        click: copyDir,
     },
     {
         label: i18n.global.t('file.addFavoriteAction'),
@@ -2216,7 +2247,7 @@ const afterButtons: FileOperationButton[] = [
         show: (row: File.File) => row?.favoriteID > 0,
     },
     {
-        label: i18n.global.t('file.shareFile'),
+        label: i18n.global.t('file.share'),
         permission: true,
         nodeAdmin: true,
         click: openShareFile,
@@ -2242,9 +2273,7 @@ const afterButtons: FileOperationButton[] = [
         click: (row: File.File) => {
             openConvert(row);
         },
-        disabled: (row: File.File) => {
-            return row?.isDir || !isConvertible(row?.extension, row?.mimeType);
-        },
+        show: (row) => !row.isDir && isConvertible(row.extension, row.mimeType),
     },
     {
         label: i18n.global.t('file.openWithVscode'),
@@ -2252,8 +2281,8 @@ const afterButtons: FileOperationButton[] = [
     },
     {
         label: i18n.global.t('file.info'),
+        menuGroup: 'info',
         click: openDetail,
-        divided: true,
     },
 ];
 

@@ -202,6 +202,8 @@ ErrPathNotFound: 'Directory does not exist'
 ErrMovePathFailed: 'Target path cannot include source path'
 ErrFileSameTarget: "The source and destination are the same file or folder."
 ErrLinkPathNotFound: 'The target path does not exist!'
+ErrFileBackupNotRegular: "Only regular files can be backed up."
+ErrFileBackupSourceChanged: "The source file changed during backup. Try again."
 ErrFileIsExist: 'The file or folder already exists!'
 ErrFileUpload: 'Upload failed: {{ .name }} {{ .detail }}'
 ErrFileDownloadDir: 'Directory download is not supported'
@@ -770,6 +772,9 @@ FirewallRestoreForwardingRulesStep: 'Restore database port forwarding rules'
 FirewallInspectDockerGuardStep: 'Inspect Docker firewall backend and policies'
 FirewallInitializeDockerGuardStep: 'Initialize and bind {{ .name }} port guard chains'
 FirewallPersistDockerGuardStep: 'Persist Docker port guard status'
+FileTaskBackup: "Back up file"
+FileTaskBackupDestination: "Backup path: {{ .path }}"
+FileTaskBackupWaiting: "Waiting to back up file"
 FileTaskCopy: 'Copy files to {{ .dst }}'
 FileTaskMove: 'Move files to {{ .dst }}'
 FileTaskCompress: 'Compress files to {{ .dst }}'
@@ -1024,3 +1029,11 @@ ErrDiagnosticBusy: "Diagnostics are busy. Try again later."
 ErrDiagnosticNXDomain: "Domain does not exist"
 ErrDiagnosticNoRecord: "No records of the requested type"
 ErrDiagnosticFailed: "Check failed: {{ .detail }}"
+
+# Server language
+ErrLocaleOperation: 'Server language operation failed.'
+ErrLocaleReview: 'Check the system locale files before retrying. Automatic recovery could not be verified.'
+ErrLocaleTransaction: 'Package changes could not be verified or affect other packages. Check the installation plan.'
+ErrLocaleBusy: 'Another language operation is in progress.'
+ErrLocaleConflict: 'Locale settings changed or conflict. Check the system configuration and reopen the drawer.'
+ErrLocaleInvalid: 'This locale is invalid or unavailable for this operation.'

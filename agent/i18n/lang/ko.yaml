@@ -202,6 +202,8 @@ ErrPathNotFound: '디렉토리가 존재하지 않습니다'
 ErrMovePathFailed: '대상 경로에는 원래 경로가 포함될 수 없습니다'
 ErrFileSameTarget: "원본과 대상이 같은 파일 또는 폴더입니다."
 ErrLinkPathNotFound: '대상 경로가 존재하지 않습니다'
+ErrFileBackupNotRegular: "일반 파일만 백업할 수 있습니다."
+ErrFileBackupSourceChanged: "백업 중에 원본 파일이 변경되었습니다. 다시 시도하세요."
 ErrFileIsExist: '파일이나 폴더가 이미 존재합니다'
 ErrFileUpload: '{{ .name }}이 파일 {{ .detail }}을 업로드하지 못했습니다.'
 ErrFileDownloadDir: '다운로드 폴더가 지원되지 않습니다'
@@ -770,6 +772,9 @@ FirewallRestoreForwardingRulesStep: '데이터베이스 포트 전달 규칙 복
 FirewallInspectDockerGuardStep: 'Docker 방화벽 백엔드 및 보호 정책 확인'
 FirewallInitializeDockerGuardStep: '{{ .name }} 포트 보호 체인 초기화 및 바인딩'
 FirewallPersistDockerGuardStep: 'Docker 포트 보호 상태 저장'
+FileTaskBackup: "파일 백업"
+FileTaskBackupDestination: "백업 경로: {{ .path }}"
+FileTaskBackupWaiting: "파일 백업 대기 중"
 FileTaskCopy: '{{ .dst }}에 파일 복사'
 FileTaskMove: '{{ .dst }}로 파일 이동'
 FileTaskCompress: '{{ .dst }}에 파일 압축'
@@ -1024,3 +1029,11 @@ ErrDiagnosticBusy: "검사가 많습니다. 잠시 후 다시 시도하세요"
 ErrDiagnosticNXDomain: "도메인이 존재하지 않습니다"
 ErrDiagnosticNoRecord: "요청한 유형의 레코드가 없습니다"
 ErrDiagnosticFailed: "검사 실패: {{ .detail }}"
+
+# Server language
+ErrLocaleOperation: '서버 언어 작업에 실패했습니다.'
+ErrLocaleReview: '복원 여부를 확인할 수 없습니다. 시스템 로캘 설정을 확인하세요.'
+ErrLocaleTransaction: '설치 계획을 확인할 수 없거나 다른 패키지에 영향을 줍니다. 의존성을 확인하세요.'
+ErrLocaleBusy: '다른 언어 작업이 진행 중입니다.'
+ErrLocaleConflict: '로캘 설정이 변경되었거나 충돌합니다. 확인 후 설정을 다시 여세요.'
+ErrLocaleInvalid: '로캘이 잘못되었거나 이 작업에 사용할 수 없습니다.'

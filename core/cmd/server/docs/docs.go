@@ -8933,7 +8933,7 @@ const docTemplate = `{
 						"name": "request",
 						"required": true,
 						"schema": {
-							"$ref": "#/definitions/dto.SearchWithPage"
+							"$ref": "#/definitions/dto.PageContainerResource"
 						}
 					}
 				],
@@ -10053,7 +10053,7 @@ const docTemplate = `{
 						"name": "request",
 						"required": true,
 						"schema": {
-							"$ref": "#/definitions/dto.SearchWithPage"
+							"$ref": "#/definitions/dto.PageContainerResource"
 						}
 					}
 				],
@@ -17269,6 +17269,53 @@ const docTemplate = `{
 				"tags": [
 					"File"
 				]
+			}
+		},
+		"/files/backup": {
+			"post": {
+				"consumes": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"description": "request",
+						"in": "body",
+						"name": "request",
+						"required": true,
+						"schema": {
+							"$ref": "#/definitions/request.FileBackup"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Task ID",
+						"schema": {
+							"type": "string"
+						}
+					}
+				},
+				"security": [
+					{
+						"ApiKeyAuth": []
+					},
+					{
+						"Timestamp": []
+					}
+				],
+				"summary": "Back up a file to the same directory",
+				"tags": [
+					"File"
+				],
+				"x-panel-log": {
+					"BeforeFunctions": [],
+					"bodyKeys": [
+						"path"
+					],
+					"formatEN": "Back up file [path]",
+					"formatZH": "备份文件 [path]",
+					"paramKeys": []
+				}
 			}
 		},
 		"/files/batch/check": {
@@ -44572,6 +44619,7 @@ const docTemplate = `{
 				"orderBy": {
 					"enum": [
 						"name",
+						"imageName",
 						"createdAt",
 						"state"
 					],
@@ -44603,6 +44651,43 @@ const docTemplate = `{
 				"page",
 				"pageSize",
 				"state"
+			],
+			"type": "object"
+		},
+		"dto.PageContainerResource": {
+			"properties": {
+				"excludeAppStore": {
+					"type": "boolean"
+				},
+				"info": {
+					"type": "string"
+				},
+				"order": {
+					"enum": [
+						"null",
+						"ascending",
+						"descending"
+					],
+					"type": "string"
+				},
+				"orderBy": {
+					"enum": [
+						"name",
+						"driver",
+						"createdAt"
+					],
+					"type": "string"
+				},
+				"page": {
+					"type": "integer"
+				},
+				"pageSize": {
+					"type": "integer"
+				}
+			},
+			"required": [
+				"page",
+				"pageSize"
 			],
 			"type": "object"
 		},
@@ -48235,6 +48320,9 @@ const docTemplate = `{
 				"isImmutable": {
 					"type": "boolean"
 				},
+				"isRegular": {
+					"type": "boolean"
+				},
 				"isSymlink": {
 					"type": "boolean"
 				},
@@ -50072,6 +50160,17 @@ const docTemplate = `{
 			"required": [
 				"path",
 				"query"
+			],
+			"type": "object"
+		},
+		"request.FileBackup": {
+			"properties": {
+				"path": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"path"
 			],
 			"type": "object"
 		},
@@ -54575,6 +54674,9 @@ const docTemplate = `{
 					"type": "boolean"
 				},
 				"isImmutable": {
+					"type": "boolean"
+				},
+				"isRegular": {
 					"type": "boolean"
 				},
 				"isSymlink": {

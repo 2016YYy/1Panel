@@ -21,6 +21,11 @@ const message = {
         specifiedIPs: 'IP específicas',
         anyIP: 'Cualquier IP',
         ipHelp: 'Introduce una IP o CIDR por línea. Selecciona Cualquier IP explícitamente para permitir todos los orígenes.',
+        currentIP: 'IP detectada',
+        addCurrentIP: 'Añadir a la lista permitida',
+        currentIPError: 'No se pudo detectar la IP. Comprueba los proxies de confianza y actualiza para reintentar.',
+        currentIPLimit:
+            'Añadir esta dirección superaría el límite de longitud de la lista permitida. Acorta primero la lista actual.',
         signatureWindow: 'Ventana de validez de firma',
         expiresAt: 'Caducidad de la clave',
         never: 'Nunca caduca',
@@ -3457,6 +3462,25 @@ const message = {
             swapOff: 'El tamaño mínimo es de 40 KB. Si lo pone en 0, desactivará la partición Swap.',
         },
         device: {
+            language: 'Idioma del servidor',
+            installLanguagePack: 'Instalar traducciones pendientes ({0})',
+            confirmLanguagePack: '¿Instalar {0}? El idioma del servidor no cambiará.',
+            legacyLanguage:
+                'La configuración regional actual ({0}) no especifica UTF-8. Elige una con UTF-8 para evitar caracteres ilegibles en la terminal.',
+            languageHint:
+                'Elige una configuración regional UTF-8 para la terminal. Tras el cambio, abre una nueva sesión. Puede que tengas que reiniciar algunos servicios.',
+            switchLanguage: 'Cambiar',
+            currentLanguage: 'Idioma actual: {0}',
+            switchConfirm: '¿Cambiar el idioma del servidor a {0}?',
+            addLanguage: 'Añadir',
+            newLanguage: 'Añadir idioma',
+            chooseLanguage: 'Selecciona un idioma',
+            installedLanguage: 'Instalado',
+            packQueryFailed:
+                'No se pudieron consultar los paquetes de traducción. Se pueden generar configuraciones regionales, pero algunos mensajes podrían seguir en inglés.',
+            noLanguages: 'No hay idiomas disponibles para la instalación automática.',
+            removeOverrides: 'Se eliminarán los ajustes en conflicto: {0}.',
+            terminalHint: 'Usa la terminal para instalar otros idiomas.',
             dnsHelper: 'Servidor DNS',
             dnsAlert: '¡Atención! Modificar el archivo /etc/resolv.conf lo restaurará tras reiniciar el sistema.',
             dnsHelper1: 'Si hay varios DNS, deben ir en líneas nuevas. Ejemplo:\n114.114.114.114\n8.8.8.8',
@@ -4232,6 +4256,9 @@ const message = {
         S3: 'Amazon S3',
         mode: 'Modo',
         MINIO: 'MinIO',
+        RUSTFS: 'RustFS',
+        rustfsHelp:
+            'Use el puerto de la API S3 (9000 por defecto). Si RustFS es local, excluya el directorio de copias de las instantáneas.',
         SFTP: 'SFTP',
         WebDAV: 'WebDAV',
         WebDAVAlist: 'La conexión WebDAV a Alist puede consultarse en la documentación oficial',
@@ -8513,8 +8540,14 @@ const message = {
             file: 'Transferencia de archivos',
             fileSyncConfirm: '¿Transferir el archivo/carpeta {1} del nodo {0} al directorio {3} del nodo {2}?',
             model: 'Sincronización de modelos',
+            modelNodeHint:
+                'Los nodos de Community Edition no admiten el envío de modelos y se excluyen. «Todos» incluye solo los nodos secundarios compatibles.',
             modelHint:
                 'Los modelos se envían al directorio configurado en cada nodo de destino. Se omiten las rutas existentes.',
+            transferMode: 'Modo de transferencia',
+            serial: 'Secuencial',
+            parallel: 'En paralelo',
+            concurrentNodes: 'Nodos simultáneos',
             modelAll: 'Se enviarán los siguientes modelos a todos los nodos secundarios. ¿Continuar?',
             modelSelected: 'Se enviarán los siguientes modelos a {0}. ¿Continuar?',
             fileBatchDesc:
@@ -9116,6 +9149,24 @@ const message = {
 
 export default {
     networkCheck: {
+        maxHops: 'Límite de saltos ({0}) alcanzado sin confirmar la llegada',
+        limit: 'Tiempo máximo (s)',
+        normal: 'Sin pérdida de paquetes',
+        loss: 'Pérdida de paquetes {0}',
+        noReply: 'Sin respuesta',
+        reached: 'Destino alcanzado',
+        unconfirmed: 'Fin de la prueba sin confirmar la llegada',
+        unreachable: 'Destino inaccesible',
+        refused: 'Conexión rechazada',
+        reset: 'Conexión restablecida por el par',
+        resolution: 'Error de resolución DNS',
+        certificate: 'Error de verificación del certificado',
+        connected: 'Conectado',
+        resolved: 'Resuelto',
+        packets: 'Enviados {0}, recibidos {1}',
+        hops: 'Último salto {0}',
+        redacted: 'El historial solo guarda el origen. Revise la ruta y los parámetros antes de repetir la prueba.',
+        ttfb: 'Tiempo hasta el primer byte, incluida la conexión.',
         result: 'Resultado',
         title: 'Diagnóstico de red',
         target: 'Destino',

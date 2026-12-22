@@ -202,6 +202,8 @@ ErrPathNotFound: 'Dizin mevcut değil'
 ErrMovePathFailed: 'Hedef yol orijinal yolu içeremez'
 ErrFileSameTarget: "Kaynak ve hedef aynı dosya veya klasördür."
 ErrLinkPathNotFound: 'Hedef yol mevcut değil'
+ErrFileBackupNotRegular: "Yalnızca normal dosyalar yedeklenebilir."
+ErrFileBackupSourceChanged: "Kaynak dosya yedekleme sırasında değişti. Tekrar deneyin."
 ErrFileIsExist: 'Dosya veya klasör zaten mevcut'
 ErrFileUpload: '{{ .name }} dosya yükleme başarısız {{ .detail }}'
 ErrFileDownloadDir: 'Klasör indirme desteklenmiyor'
@@ -770,6 +772,9 @@ FirewallRestoreForwardingRulesStep: 'Veritabanı bağlantı noktası yönlendirm
 FirewallInspectDockerGuardStep: 'Docker güvenlik duvarı arka ucunu ve ilkelerini denetle'
 FirewallInitializeDockerGuardStep: '{{ .name }} bağlantı noktası koruma zincirlerini başlat ve bağla'
 FirewallPersistDockerGuardStep: 'Docker bağlantı noktası koruma durumunu kaydet'
+FileTaskBackup: "Dosyayı yedekle"
+FileTaskBackupDestination: "Yedek yolu: {{ .path }}"
+FileTaskBackupWaiting: "Dosya yedekleme bekleniyor"
 FileTaskCopy: 'Dosyaları {{ .dst }} konumuna kopyala'
 FileTaskMove: 'Dosyaları {{ .dst }} konumuna taşı'
 FileTaskCompress: 'Dosyaları {{ .dst }} konumuna sıkıştır'
@@ -1024,3 +1029,11 @@ ErrDiagnosticBusy: "Tanılama meşgul. Daha sonra tekrar deneyin."
 ErrDiagnosticNXDomain: "Alan adı mevcut değil"
 ErrDiagnosticNoRecord: "İstenen türde kayıt yok"
 ErrDiagnosticFailed: "Kontrol başarısız: {{ .detail }}"
+
+# Server language
+ErrLocaleOperation: 'Sunucu dili işlemi başarısız oldu.'
+ErrLocaleReview: 'Geri yükleme doğrulanamadı. Sistem dil ayarlarını kontrol edin.'
+ErrLocaleTransaction: 'Kurulum planı doğrulanamadı veya başka paketleri etkiliyor. Bağımlılıkları kontrol edin.'
+ErrLocaleBusy: 'Başka bir dil işlemi sürüyor.'
+ErrLocaleConflict: 'Dil ayarları değişmiş veya çakışıyor. Kontrol edip ayarları yeniden açın.'
+ErrLocaleInvalid: 'Yerel ayar geçersiz veya bu işlem için kullanılamıyor.'

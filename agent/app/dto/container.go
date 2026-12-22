@@ -8,10 +8,16 @@ type PageContainer struct {
 	PageInfo
 	Name            string `json:"name"`
 	State           string `json:"state" validate:"required,oneof=all created running paused restarting removing exited dead"`
-	OrderBy         string `json:"orderBy" validate:"required,oneof=name createdAt state"`
+	OrderBy         string `json:"orderBy" validate:"required,oneof=name imageName createdAt state"`
 	Order           string `json:"order" validate:"required,oneof=null ascending descending"`
 	Filters         string `json:"filters"`
 	ExcludeAppStore bool   `json:"excludeAppStore"`
+}
+
+type PageContainerResource struct {
+	SearchWithPage
+	OrderBy string `json:"orderBy" validate:"omitempty,oneof=name driver createdAt"`
+	Order   string `json:"order" validate:"omitempty,oneof=null ascending descending"`
 }
 
 type InspectReq struct {
@@ -42,6 +48,7 @@ type ContainerInfo struct {
 
 	AppName        string   `json:"appName"`
 	AppInstallName string   `json:"appInstallName"`
+	ComposeName    string   `json:"composeName"`
 	Websites       []string `json:"websites"`
 
 	IsPinned    bool   `json:"isPinned"`

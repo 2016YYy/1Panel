@@ -101,7 +101,7 @@
                     v-model:selects="selects"
                     :data="data"
                     row-key="containerID"
-                    @sort-change="search"
+                    @sort-change="changeSort"
                     @search="search"
                     :row-style="{ height: '65px' }"
                     style="width: 100%"
@@ -150,6 +150,7 @@
                         show-overflow-tooltip
                         min-width="180"
                         prop="imageName"
+                        sortable="custom"
                     >
                         <template #default="{ row }">
                             {{ row.sourceImage || row.imageName }}
@@ -186,6 +187,7 @@
                         :label="$t('commons.table.status')"
                         min-width="150"
                         prop="state"
+                        sortable="custom"
                     >
                         <template #default="{ row }">
                             <el-dropdown
@@ -306,7 +308,11 @@
                         prop="appName"
                     >
                         <template #default="{ row }">
-                            <el-button v-if="row.appName || row.websites?.length" link icon="Position" />
+                            <el-button
+                                v-if="row.appName || row.composeName || row.websites?.length"
+                                link
+                                icon="Position"
+                            />
                             <el-text
                                 v-if="row.appName"
                                 link
@@ -315,6 +321,15 @@
                                 @click="routerToName('AppInstalled')"
                             >
                                 {{ $t('app.app') }}: {{ row.appName }} [{{ row.appInstallName }}]
+                            </el-text>
+                            <el-text
+                                v-else-if="row.composeName"
+                                link
+                                class="cursor-pointer"
+                                size="small"
+                                @click="routerToNameWithQuery('Compose', { name: row.composeName })"
+                            >
+                                {{ $t('container.compose', 1) }}: {{ row.composeName }}
                             </el-text>
                             <el-text
                                 v-if="row.websites?.length"
@@ -326,7 +341,7 @@
                                 {{ $t('menu.website') }}:
                                 {{ row.websites.join(',') }}
                             </el-text>
-                            <span v-if="!row.appName && !row.websites?.length">-</span>
+                            <span v-if="!row.appName && !row.composeName && !row.websites?.length">-</span>
                         </template>
                     </el-table-column>
                     <el-table-column
@@ -788,7 +803,7 @@ const cancelRequests = () => {
 onBeforeUnmount(cancelRequests);
 onDeactivated(cancelRequests);
 
-const loadContainers = async (background = false, column?: any) => {
+const loadContainers = async (background = false) => {
     if (!isActive.value || !isExist.value || (background && requestController)) {
         return;
     }
@@ -797,10 +812,6 @@ const loadContainers = async (background = false, column?: any) => {
     requestController = controller;
     loading.value = !background;
     localStorage.setItem('includeAppStore', includeAppStore.value ? 'true' : 'false');
-    if (column) {
-        paginationConfig.orderBy = column.order ? column.prop : defaultSort.prop;
-        paginationConfig.order = column.order || defaultSort.order;
-    }
     const params = {
         name: searchName.value,
         state: paginationConfig.state || 'all',
@@ -855,7 +866,12 @@ const loadContainers = async (background = false, column?: any) => {
     }
 };
 
-const search = (column?: any) => loadContainers(false, column);
+const search = () => loadContainers();
+const changeSort = ({ prop, order }: { prop: string; order: string | null }) => {
+    paginationConfig.orderBy = order ? prop : defaultSort.prop;
+    paginationConfig.order = order || defaultSort.order;
+    search();
+};
 const imageCheckUpdateStatus = ref<ContainerImageCheckUpdateStatus>();
 const imageCheckUpdateBusy = ref(false);
 let imageCheckUpdateTimer: ReturnType<typeof setTimeout> | undefined;
