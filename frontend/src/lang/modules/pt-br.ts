@@ -3915,6 +3915,9 @@ const message = {
         clearRecycleBin: 'Limpar',
         clearRecycleBinHelper: 'Você deseja limpar a lixeira?',
         favorite: 'Favoritos',
+        favoriteProtection: 'Proteger favoritos contra exclusão',
+        favoriteProtectionHelp:
+            'Ao ativar, favoritos, itens em pastas favoritas e pastas que contêm favoritos não podem ser excluídos nem movidos para a lixeira.',
         removeFavorite: 'Remover dos favoritos?',
         addFavorite: 'Adicionar/Remover aos favoritos',
         addFavoriteAction: 'Adicionar aos favoritos',
@@ -5792,6 +5795,10 @@ const message = {
         reject: 'Rejeitar',
         allPorts: 'Todas as Portas',
         allProtocolHelper: 'Todos os protocolos e portas',
+        allIPv4: 'Todos os IPv4',
+        allIPv6: 'Todos os IPv6',
+        allIPv4AndIPv6: 'Todos os IPv4 e IPv6',
+        customSource: 'Personalizado',
         sourceAddressPlaceholder: 'por exemplo: 172.16.10.11, 172.16.0.0/24, 2001:db8::1 ou 2001:db8::/64',
         whitelistServicePortsHelper:
             'Informe uma única porta (1-65535). Isso não altera a porta de escuta do serviço. Alterar a porta nas configurações do serviço também atualiza esta entrada da lista de permissões.',

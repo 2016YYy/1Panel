@@ -3731,6 +3731,9 @@ const message = {
         clearRecycleBin: 'ລ້າງ',
         clearRecycleBinHelper: 'ລ້າງຖັງຂີ້ເຫຍື້ອ?',
         favorite: 'ລາຍການທີ່ມັກ',
+        favoriteProtection: 'ປ້ອງກັນການລຶບລາຍການທີ່ມັກ',
+        favoriteProtectionHelp:
+            'ເມື່ອເປີດໃຊ້ ຈະບໍ່ສາມາດລຶບ ຫຼື ຍ້າຍລາຍການທີ່ມັກ, ເນື້ອຫາໃນໂຟນເດີທີ່ມັກ ແລະ ໂຟນເດີທີ່ມີລາຍການທີ່ມັກໄປຖັງຂີ້ເຫຍື້ອໄດ້.',
         removeFavorite: 'ເອົາອອກຈາກລາຍການທີ່ມັກ?',
         addFavorite: 'ເພີ່ມ/ເອົາອອກ ຈາກລາຍການທີ່ມັກ',
         addFavoriteAction: 'ເພີ່ມເຂົ້າໃນລາຍການທີ່ມັກ',
@@ -5490,6 +5493,10 @@ const message = {
         reject: 'ປະຕິເສດ (Reject)',
         allPorts: 'ທຸກໆພອດ',
         allProtocolHelper: 'ໂປຣໂຕຄໍ ແລະ ພອດທັງໝົດ',
+        allIPv4: 'IPv4 ທັງໝົດ',
+        allIPv6: 'IPv6 ທັງໝົດ',
+        allIPv4AndIPv6: 'IPv4 ແລະ IPv6 ທັງໝົດ',
+        customSource: 'ກຳນົດເອງ',
         sourceAddressPlaceholder: 'ຕົວຢ່າງ: 172.16.10.11, 172.16.0.0/24, 2001:db8::1 ຫຼື 2001:db8::/64',
         whitelistServicePortsHelper:
             'ປ້ອນພອດດຽວ (1-65535). ການຕັ້ງຄ່ານີ້ຈະບໍ່ປ່ຽນພອດຮັບຟັງຂອງບໍລິການ. ເມື່ອປ່ຽນພອດໃນການຕັ້ງຄ່າບໍລິການ, ລາຍການບັນຊີຂາວນີ້ຈະຖືກອັບເດດດ້ວຍ.',

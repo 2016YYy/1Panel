@@ -3905,6 +3905,9 @@ const message = {
         clearRecycleBin: 'Bersihkan',
         clearRecycleBinHelper: 'Adakah anda mahu membersihkan tong kitar semula?',
         favorite: 'Kegemaran',
+        favoriteProtection: 'Lindungi kegemaran daripada pemadaman',
+        favoriteProtectionHelp:
+            'Apabila dihidupkan, kegemaran, kandungan folder kegemaran dan folder yang mengandungi kegemaran tidak boleh dipadam atau dipindahkan ke tong kitar semula.',
         removeFavorite: 'Buang daripada kegemaran?',
         addFavorite: 'Tambah/Buang ke Kegemaran',
         addFavoriteAction: 'Tambah ke Kegemaran',
@@ -5755,6 +5758,10 @@ const message = {
         reject: 'Tolak',
         allPorts: 'Semua Port',
         allProtocolHelper: 'Semua protokol dan port',
+        allIPv4: 'Semua IPv4',
+        allIPv6: 'Semua IPv6',
+        allIPv4AndIPv6: 'Semua IPv4 dan IPv6',
+        customSource: 'Tersuai',
         sourceAddressPlaceholder: 'contoh: 172.16.10.11, 172.16.0.0/24, 2001:db8::1 atau 2001:db8::/64',
         whitelistServicePortsHelper:
             'Masukkan satu port (1-65535). Ini tidak mengubah port pendengaran perkhidmatan. Menukar port dalam tetapan perkhidmatan turut mengemas kini entri senarai putih ini.',

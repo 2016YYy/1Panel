@@ -3612,6 +3612,9 @@ const message = {
         clearRecycleBin: '清空回收站',
         clearRecycleBinHelper: '是否清空回收站？',
         favorite: '收藏夹',
+        favoriteProtection: '收藏防误删',
+        favoriteProtectionHelp:
+            '开启后，收藏的文件和目录、收藏目录下的内容，以及包含收藏项的目录都不能删除或移入回收站。',
         removeFavorite: '是否从收藏夹移出？',
         addFavorite: '添加/移出收藏夹',
         addFavoriteAction: '收藏',
@@ -5280,6 +5283,10 @@ const message = {
         reject: '拒绝',
         allPorts: '所有端口',
         allProtocolHelper: '所有协议和端口',
+        allIPv4: '所有 IPv4',
+        allIPv6: '所有 IPv6',
+        allIPv4AndIPv6: '所有 IPv4 和 IPv6',
+        customSource: '自定义',
         sourceAddressPlaceholder: '例如：172.16.10.11、172.16.0.0/24、2001:db8::1 或 2001:db8::/64',
         whitelistServicePortsHelper:
             '手动填写一个端口（1-65535），不会修改服务监听端口。在服务设置中修改端口时，会同步更新此白名单配置。',

@@ -3896,6 +3896,9 @@ const message = {
         clearRecycleBin: 'Temizle',
         clearRecycleBinHelper: 'Geri dönüşüm kutusunu temizlemek istiyor musunuz?',
         favorite: 'Favoriler',
+        favoriteProtection: 'Favorileri silinmeye karşı koru',
+        favoriteProtectionHelp:
+            'Etkinleştirildiğinde favoriler, favori klasörlerin içeriği ve favori içeren klasörler silinemez veya geri dönüşüm kutusuna taşınamaz.',
         removeFavorite: 'Favorilerden kaldır?',
         addFavorite: 'Favorilere Ekle/Kaldır',
         addFavoriteAction: 'Favorilere ekle',
@@ -5767,6 +5770,10 @@ const message = {
         reject: 'Reddet',
         allPorts: 'Tüm Portlar',
         allProtocolHelper: 'Tüm protokoller ve portlar',
+        allIPv4: 'Tüm IPv4',
+        allIPv6: 'Tüm IPv6',
+        allIPv4AndIPv6: 'Tüm IPv4 ve IPv6',
+        customSource: 'Özel',
         sourceAddressPlaceholder: 'örn. 172.16.10.11, 172.16.0.0/24, 2001:db8::1 veya 2001:db8::/64',
         whitelistServicePortsHelper:
             'Tek bir port girin (1-65535). Bu işlem hizmetin dinleme portunu değiştirmez. Hizmet ayarlarında port değiştirildiğinde bu beyaz liste kaydı da güncellenir.',

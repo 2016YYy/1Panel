@@ -3823,6 +3823,9 @@ const message = {
         clearRecycleBin: 'クリーン',
         clearRecycleBinHelper: 'リサイクルビンを掃除しますか？',
         favorite: 'お気に入り',
+        favoriteProtection: 'お気に入りの削除を防止',
+        favoriteProtectionHelp:
+            '有効にすると、お気に入り、お気に入りのフォルダー内の項目、お気に入りを含むフォルダーの削除やごみ箱への移動ができません。',
         removeFavorite: 'お気に入りから取り外しますか？',
         addFavorite: 'お気に入りの追加/削除',
         addFavoriteAction: 'お気に入りに追加',
@@ -5648,6 +5651,10 @@ const message = {
         reject: '拒否',
         allPorts: 'すべてのポート',
         allProtocolHelper: 'すべてのプロトコルとポート',
+        allIPv4: 'すべての IPv4',
+        allIPv6: 'すべての IPv6',
+        allIPv4AndIPv6: 'すべての IPv4 と IPv6',
+        customSource: 'カスタム',
         sourceAddressPlaceholder: '例: 172.16.10.11、172.16.0.0/24、2001:db8::1、2001:db8::/64',
         whitelistServicePortsHelper:
             'ポートを1つ入力してください（1-65535）。サービスの待受ポートは変更されません。サービス設定でポートを変更すると、このホワイトリスト項目も更新されます。',
