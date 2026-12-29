@@ -24,6 +24,7 @@ FileAISearchEmptyDir: '目前目錄下沒有可列出的檔案或資料夾（或
 # 遠端下載
 ErrWgetRemoteFailed: '遠端下載網址無效或無法存取：{{ .detail }}'
 ErrWgetInvalidContentType: '遠端網址未回傳檔案內容（可能是錯誤頁），{{ .detail }}'
+ErrWgetShareFailed: "無法下載分享檔案，請檢查分享連結和存取密碼。"
 ErrWgetProxyNotConfigured: '請先在面板設定中設定代理伺服器'
 ErrWgetProxyInvalid: '代理伺服器位址無效：{{ .detail }}'
 
@@ -284,6 +285,10 @@ http: 'HTTP'
 ApplySSLFailed: '申請[{{ .domain }}] 憑證失敗， {{ .detail }}'
 ApplySSLSuccess: '申請[{{ .domain }}] 憑證成功！'
 DNSAccountName: 'DNS 帳號[{{ .name }}] 廠商[{{ .type }}]'
+ErrSSLShellPermission: "僅超級管理員和節點管理員可管理或執行憑證指令碼。"
+ErrSSLConfigChanged: "憑證設定已變更，請重新整理後再次確認。"
+ErrSSLDirectoryWrite: "寫入憑證失敗，請檢查目標目錄、符號連結和權限。"
+PushSSLDirectory: "推送憑證到本機目錄"
 PushDirLog: '憑證推送到目錄[{{ .path }}] {{ .status }}'
 ErrDeleteCAWithSSL: '目前機構下存在已簽發憑證，無法刪除'
 ErrDeleteWithPanelSSL: '面板SSL 設定使用此憑證，無法刪除'

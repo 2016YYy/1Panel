@@ -24,6 +24,7 @@ FileAISearchEmptyDir: 'Bu yol altında listelenecek dosya veya klasör yok (veya
 # uzaktan indirme
 ErrWgetRemoteFailed: 'Uzak indirme başarısız veya URL erişilemiyor: {{ .detail }}'
 ErrWgetInvalidContentType: 'Uzak URL bir dosya değil, muhtemelen bir hata sayfası döndürdü, {{ .detail }}'
+ErrWgetShareFailed: "Paylaşılan dosya indirilemedi. Paylaşım bağlantısını ve parolayı kontrol edin."
 ErrWgetProxyNotConfigured: 'Önce panel ayarlarında bir proxy sunucusu yapılandırın'
 ErrWgetProxyInvalid: 'Proxy sunucusu adresi geçersiz: {{ .detail }}'
 
@@ -284,6 +285,10 @@ http: 'HTTP'
 ApplySSLFailed: '[{{ .domain }}] sertifika başvurusu başarısız, {{ .detail }}'
 ApplySSLSuccess: '[{{ .domain }}] sertifika başvurusu başarılı'
 DNSAccountName: 'DNS hesabı [{{ .name }}] sağlayıcı [{{ .type }}]'
+ErrSSLShellPermission: "Sertifika betiklerini yalnızca süper yöneticiler ve düğüm yöneticileri yönetebilir veya çalıştırabilir."
+ErrSSLConfigChanged: "Sertifika ayarları değişti. Yenileyip tekrar onaylayın."
+ErrSSLDirectoryWrite: "Sertifika yazılamadı. Dizini, sembolik bağlantıları ve izinleri kontrol edin."
+PushSSLDirectory: "Sertifikayı yerel dizine aktar"
 PushDirLog: 'Sertifika [{{ .path }}] dizinine gönderildi {{ .status }}'
 ErrDeleteCAWithSSL: 'Mevcut kuruluşun verilmiş bir sertifikası var ve silinemez.'
 ErrDeleteWithPanelSSL: 'Panel SSL yapılandırması bu sertifikayı kullanıyor ve silinemez'

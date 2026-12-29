@@ -24,6 +24,7 @@ FileAISearchEmptyDir: "当前目录下没有可列出的文件或文件夹（或
 # 远程下载
 ErrWgetRemoteFailed: "远程下载地址无效或无法访问：{{ .detail }}"
 ErrWgetInvalidContentType: "远程地址返回的不是文件内容（可能是错误页），{{ .detail }}"
+ErrWgetShareFailed: "无法下载分享文件，请检查分享链接和访问密码。"
 ErrWgetProxyNotConfigured: "请先在面板设置中配置代理服务器"
 ErrWgetProxyInvalid: "代理服务器地址无效：{{ .detail }}"
 
@@ -284,6 +285,10 @@ http: "HTTP"
 ApplySSLFailed: '申请 [{{ .domain }}] 证书失败，{{ .detail }}'
 ApplySSLSuccess: '申请 [{{ .domain }}] 证书成功'
 DNSAccountName: 'DNS 账号 [{{ .name }}] 厂商 [{{ .type }}]'
+ErrSSLShellPermission: "仅超级管理员和节点管理员可管理或执行证书脚本。"
+ErrSSLConfigChanged: "证书配置已变更，请刷新后重新确认。"
+ErrSSLDirectoryWrite: "写入证书失败，请检查目标目录、符号链接和权限。"
+PushSSLDirectory: "推送证书到本地目录"
 PushDirLog: '证书推送到目录 [{{ .path }}] {{ .status }}'
 ErrDeleteCAWithSSL: "当前机构下存在已签发证书，无法删除"
 ErrDeleteWithPanelSSL: "面板 SSL 配置使用此证书，无法删除"

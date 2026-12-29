@@ -3183,6 +3183,7 @@ const message = {
         websiteTimeInvalid:
             'Başlatma ve durdurma zamanlarını seçin; başlatma zamanı durdurma zamanından önce olmalıdır',
         cutWebsiteLog: 'Website log döndürme',
+        disableBackupEncryption: 'Bu biçim şifrelemeyi desteklemiyor. Devam ederseniz parola silinecek ve kaydettikten sonra yeni yedekler şifrelenmeyecek. Devam edilsin mi?',
         cutWebsiteLogHelper: 'Döndürülen log dosyaları 1Panel yedek dizinine yedeklenecektir.',
         syncIpGroup: 'WAF IP gruplarını senkronize et',
         syncIpGroupHelper: 'WAF kara/beyaz listelerinde kullanılan uzak IP gruplarını senkronize eder',
@@ -3880,6 +3881,11 @@ const message = {
         shareDetail: 'Ayrıntılar',
         shareCopyLink: 'Bağlantıyı kopyala',
         shareLinkLabel: 'Paylaşım bağlantısı',
+        wgetDownloadMethod: 'İndirme yöntemi',
+        wgetDirectLink: 'Doğrudan bağlantı',
+        wgetShareLink: 'Panel paylaşım bağlantısı',
+        wgetSharePassword: 'Paylaşım parolası (isteğe bağlı)',
+        wgetSharePasswordPlaceholder: 'Erişim parolası ayarlanmamışsa boş bırakın',
         shareQrCode: 'QR kodu',
         shareQrDialogTitle: 'Paylaşım bağlantısı QR kodu',
         shareQrDialogHelper: 'Bu QR kodunu mobil cihazınızla tarayın',
@@ -5522,6 +5528,8 @@ const message = {
         selfSign: 'Sertifika ver',
         days: 'geçerlilik süresi',
         domainHelper: 'Her satırda bir alan adı, * ve IP adresini destekler',
+        reExecute: 'Yeniden çalıştır',
+        reExecuteHelp: 'Seçilen işlemler yeni bir sertifika istenmeden mevcut sertifikayla yürütülür.',
         pushDir: 'Sertifikayı yerel dizine aktar',
         dir: 'Dizin',
         pushDirHelper:
