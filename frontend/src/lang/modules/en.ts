@@ -214,6 +214,7 @@ const message = {
             serialNumber: 'No.',
             setGroup: 'Set Group',
             manageGroup: 'Manage Groups',
+            allGroups: 'All groups',
             backToList: 'Back to List',
             keepEdit: 'Continue Editing',
             pin: 'Pin to top',
@@ -2769,6 +2770,8 @@ const message = {
         newName: 'New name',
         workingDir: 'Working Dir',
         composeFileMissing: 'Compose file not detected',
+        deleteComposeGroup:
+            'Delete group “{0}”? Its Compose projects will move to the default group without affecting running containers.',
         source: 'Resource usage',
         cpuUsage: 'CPU usage',
         cpuTotal: 'CPU total',
@@ -4314,6 +4317,10 @@ const message = {
         passkeyHelper: 'For quick login, up to 5 passkeys can be bound',
         passkeyRequireSSL: 'Passkeys require a bound domain name and HTTPS access',
         passkeyTrustedProxies: 'Trusted proxies',
+        panelProxiesHelper:
+            'Use the client IP for sign-in, access checks and logs behind a reverse proxy or CDN. Leave blank to use the direct peer IP.',
+        panelProxiesWarning:
+            'Enter only IPs or CIDRs of proxies or CDNs you use that set forwarding headers correctly. Separate entries with commas or new lines. Broad ranges allow IP spoofing. Check your allowlist before saving.',
         passkeyTrustedProxiesHelper:
             'Only requests from these IP/CIDR sources will trust Forwarded and X-Forwarded-Proto when determining HTTPS',
         passkeyNotSupported: 'Current browser or environment does not support passkeys',
@@ -5191,6 +5198,8 @@ const message = {
         batchInput: 'Batch Input',
         domainNotFQDN: 'This domain may not be accessible on the public network',
         domainInvalid: 'Invalid domain format',
+        domainOptionsConflict:
+            'Duplicate entries for {0} have different SSL or firewall settings. Match the settings or remove the duplicates.',
         allowFirewall: 'Allow in firewall',
         allowFirewallHelp: 'Open this TCP port after site creation for all domains using it.',
         domainBatchHelper: 'One domain per line, format: domain:port@ssl\nExample: example.com:443@ssl or example.com',
@@ -8348,6 +8357,18 @@ const message = {
             triggerCondition: 'Trigger Condition',
             loginFail: ' login failures within',
             nodeException: 'Node Exception Alert',
+            nodeFailure: {
+                response: 'Invalid Agent response',
+                config: 'SSH connection configuration error',
+                timeout: 'Connection timed out',
+                refused: 'Connection refused',
+                unreachable: 'Network unreachable',
+                dns: 'DNS lookup failed',
+                auth: 'SSH authentication failed',
+                handshake: 'Connection handshake failed',
+                disconnected: 'Connection lost',
+                unknown: 'Node check failed for an unknown reason',
+            },
             licenseException: 'License Exception Alert',
             panelLogin: 'Panel Login Exception Alert',
             sshLogin: 'SSH Login Exception Alert',

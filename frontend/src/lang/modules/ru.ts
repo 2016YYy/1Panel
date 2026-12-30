@@ -210,6 +210,7 @@ const message = {
             serialNumber: 'Серийный номер',
             setGroup: 'Назначить группу',
             manageGroup: 'Управление группами',
+            allGroups: 'Все группы',
             backToList: 'Вернуться к списку',
             keepEdit: 'Продолжить редактирование',
             pin: 'Закрепить сверху',
@@ -3051,6 +3052,8 @@ const message = {
         finishTime: 'Время последней остановки',
         workingDir: 'Рабочий каталог',
         composeFileMissing: 'Файл Compose не обнаружен',
+        deleteComposeGroup:
+            'Удалить группу «{0}»? Проекты Compose будут перемещены в группу по умолчанию. Работа контейнеров не прервётся.',
         resource: 'Ресурс',
         macAddr: 'MAC-адрес',
         exportHelper: 'Экспортировать выбранные образы в один tar-файл.',
@@ -4343,6 +4346,10 @@ const message = {
         passkeyHelper: 'Для быстрого входа можно привязать до 5 passkey',
         passkeyRequireSSL: 'Для passkey нужно привязать домен и заходить по HTTPS',
         passkeyTrustedProxies: 'Доверенные прокси',
+        panelProxiesHelper:
+            'Использовать IP клиента для входа, проверки доступа и журналов. Оставьте поле пустым для использования IP прямого подключения.',
+        panelProxiesWarning:
+            'Укажите через запятую или с новой строки только IP или CIDR используемых обратных прокси или CDN, корректно задающих заголовки. Слишком широкие диапазоны допускают подмену IP. Проверьте список разрешённых адресов.',
         passkeyTrustedProxiesHelper:
             'Только запросы с этих IP/CIDR будут доверять заголовкам Forwarded и X-Forwarded-Proto при определении HTTPS',
         passkeyNotSupported: 'Текущий браузер или среда не поддерживает passkey; проверьте домен и HTTPS',
@@ -5265,6 +5272,8 @@ const message = {
         batchInput: 'Пакетный ввод',
         domainNotFQDN: 'Этот домен может быть недоступен в публичной сети',
         domainInvalid: 'Неверный формат домена',
+        domainOptionsConflict:
+            'У повторяющихся записей {0} разные настройки SSL или брандмауэра. Согласуйте настройки или удалите дубликаты.',
         allowFirewall: 'Разрешить в брандмауэре',
         allowFirewallHelp: 'После создания сайта открыть этот TCP-порт для всех доменов, которые его используют.',
         domainBatchHelper: 'Один домен на строку, формат: domain:port@ssl\nПример: example.com:443@ssl или example.com',
@@ -8509,6 +8518,18 @@ const message = {
             triggerCondition: 'Условие срабатывания',
             loginFail: ' неудачных попыток входа в течение',
             nodeException: 'Оповещение о сбое узла',
+            nodeFailure: {
+                response: 'Некорректный ответ Agent',
+                config: 'Ошибка настройки подключения SSH',
+                timeout: 'Время ожидания соединения истекло',
+                refused: 'В подключении отказано',
+                unreachable: 'Сеть недоступна',
+                dns: 'Ошибка разрешения имени DNS',
+                auth: 'Ошибка аутентификации SSH',
+                handshake: 'Ошибка согласования соединения',
+                disconnected: 'Соединение прервано',
+                unknown: 'Проверка узла завершилась ошибкой по неизвестной причине',
+            },
             licenseException: 'Оповещение о сбое лицензии',
             panelLogin: 'Оповещение о сбое входа в панель',
             sshLogin: 'Оповещение о сбое входа по SSH',

@@ -212,6 +212,7 @@ const message = {
             serialNumber: 'Número de serie',
             setGroup: 'Asignar grupo',
             manageGroup: 'Gestionar grupos',
+            allGroups: 'Todos los grupos',
             backToList: 'Volver a la lista',
             keepEdit: 'Continuar Editando',
             pin: 'Fijar arriba',
@@ -2811,6 +2812,8 @@ const message = {
         newName: 'Nuevo nombre',
         workingDir: 'Directorio de trabajo',
         composeFileMissing: 'No se detecto el archivo de Compose',
+        deleteComposeGroup:
+            '¿Eliminar el grupo «{0}»? Sus proyectos de Compose se moverán al grupo predeterminado sin afectar a los contenedores en ejecución.',
         source: 'Uso de recursos',
         cpuUsage: 'Uso de CPU',
         cpuTotal: 'CPU total',
@@ -4398,6 +4401,10 @@ const message = {
         passkeyHelper: 'Para inicio rápido, se pueden vincular hasta 5 passkeys',
         passkeyRequireSSL: 'Los passkeys requieren un dominio vinculado y acceso por HTTPS',
         passkeyTrustedProxies: 'Proxies confiables',
+        panelProxiesHelper:
+            'Usa la IP del cliente para el inicio de sesión, el acceso y los registros. Deja el campo vacío para usar la IP de la conexión directa.',
+        panelProxiesWarning:
+            'Introduce solo IP o CIDR de proxies inversos o CDN que uses y que configuren bien las cabeceras. Separa las entradas con comas o saltos de línea. Los rangos amplios permiten suplantar la IP. Revisa la lista de IP permitidas.',
         passkeyTrustedProxiesHelper:
             'Solo las solicitudes desde estas IP/CIDR confiarán en Forwarded y X-Forwarded-Proto para detectar HTTPS',
         passkeyNotSupported: 'El navegador o entorno actual no admite passkeys',
@@ -5284,6 +5291,8 @@ const message = {
         batchInput: 'Entrada por Lotes',
         domainNotFQDN: 'Este dominio puede no ser accesible en la red pública',
         domainInvalid: 'Formato de dominio inválido',
+        domainOptionsConflict:
+            'Las entradas duplicadas de {0} tienen ajustes de SSL o cortafuegos distintos. Iguale los ajustes o elimine los duplicados.',
         allowFirewall: 'Permitir en el cortafuegos',
         allowFirewallHelp: 'Abre este puerto TCP al crear el sitio para todos los dominios que lo usan.',
         domainBatchHelper:
@@ -8518,6 +8527,18 @@ const message = {
             triggerCondition: 'Condición de disparo',
             loginFail: ' fallos de login en',
             nodeException: 'Alerta de excepción de nodo',
+            nodeFailure: {
+                response: 'Respuesta del Agent no válida',
+                config: 'Error de configuración de la conexión SSH',
+                timeout: 'Tiempo de conexión agotado',
+                refused: 'Conexión rechazada',
+                unreachable: 'Red inaccesible',
+                dns: 'Error de resolución DNS',
+                auth: 'Error de autenticación SSH',
+                handshake: 'Error de negociación de la conexión',
+                disconnected: 'Conexión interrumpida',
+                unknown: 'Error de comprobación del nodo por un motivo desconocido',
+            },
             licenseException: 'Alerta de excepción de licencia',
             panelLogin: 'Alerta de login en panel',
             sshLogin: 'Alerta de login SSH',

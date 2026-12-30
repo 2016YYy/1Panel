@@ -208,6 +208,7 @@ const message = {
             serialNumber: '일련 번호',
             setGroup: '그룹 설정',
             manageGroup: '그룹 관리',
+            allGroups: '모든 그룹',
             backToList: '목록으로 돌아가기',
             keepEdit: '계속 편집',
             pin: '상단 고정',
@@ -2962,6 +2963,8 @@ const message = {
         finishTime: '마지막 중지 시간',
         workingDir: '작업 디렉토리',
         composeFileMissing: 'Compose 파일이 감지되지 않았습니다',
+        deleteComposeGroup:
+            '“{0}” 그룹을 삭제하시겠습니까? 실행 중인 컨테이너에 영향을 주지 않고 Compose 프로젝트가 기본 그룹으로 이동합니다.',
         resource: '리소스',
         macAddr: 'MAC 주소',
         exportHelper: '선택한 이미지를 하나의 tar 파일로 내보냅니다.',
@@ -4206,6 +4209,10 @@ const message = {
         passkeyHelper: '빠른 로그인을 위해 최대 5개의 패스키를 등록할 수 있습니다',
         passkeyRequireSSL: '패스키는 도메인 바인딩과 HTTPS 접속이 필요합니다',
         passkeyTrustedProxies: '신뢰할 수 있는 프록시',
+        panelProxiesHelper:
+            '로그인, 접근 제어 및 로그에 클라이언트 IP를 사용합니다. 비워 두면 직접 연결된 IP를 사용합니다.',
+        panelProxiesWarning:
+            '전달 헤더를 올바르게 설정하는 사용 중인 리버스 프록시 또는 CDN의 IP나 CIDR만 쉼표 또는 줄바꿈으로 구분해 입력하세요. 범위가 넓으면 IP 위조가 가능합니다. 허용 목록을 확인하세요.',
         passkeyTrustedProxiesHelper:
             '이 IP/CIDR 출처의 요청만 Forwarded와 X-Forwarded-Proto 헤더를 HTTPS 판단에 사용합니다',
         passkeyNotSupported: '브라우저/환경이 패스키를 지원하지 않습니다. 도메인과 HTTPS를 확인하세요',
@@ -5084,6 +5091,8 @@ const message = {
         batchInput: '일괄 입력',
         domainNotFQDN: '이 도메인은 공용 네트워크에서 액세스할 수 없을 수 있습니다',
         domainInvalid: '도메인 형식이 올바르지 않습니다',
+        domainOptionsConflict:
+            '{0}의 중복 항목에 서로 다른 SSL 또는 방화벽 설정이 있습니다. 설정을 일치시키거나 중복 항목을 삭제하세요.',
         allowFirewall: '방화벽에서 허용',
         allowFirewallHelp: '사이트 생성 후 이 TCP 포트를 사용하는 모든 도메인에 대해 포트를 엽니다.',
         domainBatchHelper: '한 줄에 하나의 도메인, 형식: domain:port@ssl\n예: example.com:443@ssl 또는 example.com',
@@ -8178,6 +8187,18 @@ const message = {
             triggerCondition: '트리거 조건',
             loginFail: ' 이내 로그인 실패',
             nodeException: '노드 이상 알림',
+            nodeFailure: {
+                response: '잘못된 Agent 응답',
+                config: 'SSH 연결 설정 오류',
+                timeout: '연결 시간 초과',
+                refused: '연결 거부됨',
+                unreachable: '네트워크에 연결할 수 없음',
+                dns: 'DNS 조회 실패',
+                auth: 'SSH 인증 실패',
+                handshake: '연결 핸드셰이크 실패',
+                disconnected: '연결 끊김',
+                unknown: '알 수 없는 이유로 노드 확인 실패',
+            },
             licenseException: '라이선스 이상 알림',
             panelLogin: '패널 로그인 이상 알림',
             sshLogin: 'SSH 로그인 이상 알림',

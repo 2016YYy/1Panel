@@ -214,6 +214,7 @@ const message = {
             serialNumber: 'شماره',
             setGroup: 'تعیین گروه',
             manageGroup: 'مدیریت گروه‌ها',
+            allGroups: 'همه گروه‌ها',
             backToList: 'بازگشت به لیست',
             keepEdit: 'ادامه ویرایش',
             pin: 'سنجاق کردن در بالا',
@@ -2744,6 +2745,8 @@ const message = {
         newName: 'نام جدید',
         workingDir: 'دایرکتوری کار',
         composeFileMissing: 'فایل Compose شناسایی نشد',
+        deleteComposeGroup:
+            'گروه «{0}» حذف شود؟ پروژه‌های Compose آن بدون تأثیر بر کانتینرهای در حال اجرا به گروه پیش‌فرض منتقل می‌شوند.',
         source: 'استفاده از منابع',
         cpuUsage: 'استفاده از CPU',
         cpuTotal: 'کل CPU',
@@ -4277,6 +4280,10 @@ const message = {
         passkeyHelper: 'برای ورود سریع، حداکثر ۵ کلید عبور قابل اتصال است',
         passkeyRequireSSL: 'کلیدهای عبور نیاز به دامنه متصل و دسترسی HTTPS دارند',
         passkeyTrustedProxies: 'پروکسی‌های قابل اعتماد',
+        panelProxiesHelper:
+            'برای ورود، کنترل دسترسی و ثبت رویدادها از IP کاربر استفاده می‌شود. برای استفاده از IP اتصال مستقیم این قسمت را خالی بگذارید.',
+        panelProxiesWarning:
+            'فقط IP یا CIDR پراکسی معکوس یا CDN مورد استفاده را که هدرها را درست تنظیم می‌کند وارد کنید. موارد را با کامای انگلیسی یا خط جدید جدا کنید. محدوده گسترده امکان جعل IP را می‌دهد. فهرست مجاز را بررسی کنید.',
         passkeyTrustedProxiesHelper:
             'فقط درخواست‌هایی از این منابع IP/CIDR هنگام تعیین HTTPS، به Forwarded و X-Forwarded-Proto اعتماد می‌کنند',
         passkeyNotSupported: 'مرورگر یا محیط فعلی از کلیدهای عبور پشتیبانی نمی‌کند',
@@ -5149,6 +5156,8 @@ const message = {
         batchInput: 'ورودی دسته‌ای',
         domainNotFQDN: 'این دامنه ممکن است در شبکه عمومی قابل دسترسی نباشد',
         domainInvalid: 'فرمت دامنه نامعتبر است',
+        domainOptionsConflict:
+            'تنظیمات SSL یا دیوار آتش برای ورودی‌های تکراری {0} متفاوت است. تنظیمات را یکسان کنید یا موارد تکراری را حذف کنید.',
         allowFirewall: 'اجازه در فایروال',
         allowFirewallHelp: 'پس از ساخت سایت این پورت TCP برای تمام دامنه‌هایی که از آن استفاده می‌کنند باز می‌شود.',
         domainBatchHelper: 'هر خط یک دامنه، فرمت: domain:port@ssl\nمثال: example.com:443@ssl یا example.com',
@@ -8311,6 +8320,18 @@ const message = {
             triggerCondition: 'شرط فعال‌سازی',
             loginFail: ' شکست در ورود در عرض',
             nodeException: 'هشدار ناهنجاری گره',
+            nodeFailure: {
+                response: 'پاسخ Agent نامعتبر است',
+                config: 'خطا در تنظیمات اتصال SSH',
+                timeout: 'مهلت اتصال به پایان رسید',
+                refused: 'اتصال رد شد',
+                unreachable: 'شبکه در دسترس نیست',
+                dns: 'خطا در تبدیل نام DNS',
+                auth: 'احراز هویت SSH ناموفق بود',
+                handshake: 'مذاکره برای برقراری اتصال ناموفق بود',
+                disconnected: 'اتصال قطع شد',
+                unknown: 'بررسی گره به دلیل نامشخصی ناموفق بود',
+            },
             licenseException: 'هشدار ناهنجاری مجوز',
             panelLogin: 'هشدار ناهنجاری ورود به پنل',
             sshLogin: 'هشدار ناهنجاری ورود SSH',

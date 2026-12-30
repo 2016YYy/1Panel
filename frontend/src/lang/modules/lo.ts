@@ -210,6 +210,7 @@ const message = {
             serialNumber: 'ລຳດັບ',
             setGroup: 'ກຳນົດກຸ່ມ',
             manageGroup: 'ຈັດການກຸ່ມ',
+            allGroups: 'ທຸກກຸ່ມ',
             backToList: 'ກັບຄືນໄປລາຍການ',
             keepEdit: 'ແກ້ໄຂຕໍ່',
             pin: 'ປັກໝຸດໄວ້ເທິງ',
@@ -2688,6 +2689,8 @@ const message = {
         newName: 'ຊື່ໃໝ່',
         workingDir: 'ໂຟນເດີເຮັດວຽກ',
         composeFileMissing: 'ກວດບໍ່ພົບໄຟລ໌ Compose',
+        deleteComposeGroup:
+            'ລຶບກຸ່ມ “{0}” ບໍ? ໂຄງການ Compose ຈະຖືກຍ້າຍໄປກຸ່ມເລີ່ມຕົ້ນ ໂດຍບໍ່ກະທົບຕໍ່ຄອນເທນເນີທີ່ກຳລັງເຮັດວຽກ.',
         source: 'ການໃຊ້ຊັບພະຍາກອນ',
         cpuUsage: 'ການໃຊ້ CPU',
         cpuTotal: 'CPU ທັງໝົດ',
@@ -4183,6 +4186,10 @@ const message = {
         passkeyHelper: 'ສຳລັບການເຂົ້າລະບົບດ່ວນ, ສາມາດຜູກ Passkey ໄດ້ສູງສຸດ 5 ອັນ',
         passkeyRequireSSL: 'Passkeys ຕ້ອງການໂດເມນທີ່ຜູກໄວ້ ແລະ ການເຂົ້າເຖິງຜ່ານ HTTPS',
         passkeyTrustedProxies: 'ພຣັອກຊີທີ່ເຊື່ອຖື',
+        panelProxiesHelper:
+            'ໃຊ້ IP ຂອງລູກຂ່າຍເພື່ອເຂົ້າລະບົບ, ກວດສິດ ແລະ ບັນທຶກ. ປ່ອຍຫວ່າງເພື່ອໃຊ້ IP ທີ່ເຊື່ອມຕໍ່ໂດຍກົງ.',
+        panelProxiesWarning:
+            'ໃສ່ສະເພາະ IP ຫຼື CIDR ຂອງພຣັອກຊີຍ້ອນກັບ ຫຼື CDN ທີ່ໃຊ້ຈິງ ແລະ ຕັ້ງຄ່າຫົວຂໍ້ການສົ່ງຕໍ່ຖືກຕ້ອງ. ແຍກດ້ວຍຈຸດຈ້ຳ ຫຼື ຂຶ້ນແຖວໃໝ່. ຊ່ວງກວ້າງອາດຖືກປອມ IP. ກວດລາຍຊື່ທີ່ອະນຸຍາດ.',
         passkeyTrustedProxiesHelper:
             'ສະເພາະການຮ້ອງຂໍຈາກ IP/CIDR ເຫຼົ່ານີ້ເທົ່ານັ້ນທີ່ຈະເຊື່ອຖືຄ່າ Forwarded ແລະ X-Forwarded-Proto ເມື່ອກວດສອບ HTTPS',
         passkeyNotSupported: 'ບຣາວເຊີ ຫຼື ສະພາບແວດລ້ອມປັດຈຸບັນບໍ່ຮອງຮັບ Passkey',
@@ -5040,6 +5047,8 @@ const message = {
         batchInput: 'ປ້ອນຂໍ້ມູນແບບກຸ່ມ',
         domainNotFQDN: 'ໂດເມນນີ້ອາດຈະບໍ່ສາມາດເຂົ້າເຖິງໄດ້ໃນເຄືອຂ່າຍສາທາລະນະ',
         domainInvalid: 'ຮູບແບບໂດເມນບໍ່ຖືກຕ້ອງ',
+        domainOptionsConflict:
+            'ລາຍການຊ້ຳຂອງ {0} ມີການຕັ້ງຄ່າ SSL ຫຼື ໄຟວໍຕ່າງກັນ. ກະລຸນາຕັ້ງຄ່າໃຫ້ຄືກັນ ຫຼື ລຶບລາຍການຊ້ຳ.',
         allowFirewall: 'ອະນຸຍາດໃນໄຟວໍ',
         allowFirewallHelp: 'ເປີດພອດ TCP ນີ້ຫຼັງຈາກສ້າງເວັບໄຊ ສຳລັບທຸກໂດເມນທີ່ໃຊ້ພອດນີ້.',
         domainBatchHelper: 'ໜຶ່ງໂດເມນຕໍ່ແຖວ, ຮູບແບບ: domain:port@ssl\nຕົວຢ່າງ: example.com:443@ssl ຫຼື example.com',
@@ -8068,6 +8077,18 @@ const message = {
             triggerCondition: 'ເງື່ອນໄຂການເຮັດວຽກ',
             loginFail: ' ລັອກອິນລົ້ມເຫຼວພາຍໃນ',
             nodeException: 'ແຈ້ງເຕືອນໂນດຜິດປົກກະຕິ',
+            nodeFailure: {
+                response: 'ຄຳຕອບຈາກ Agent ບໍ່ຖືກຕ້ອງ',
+                config: 'ການຕັ້ງຄ່າການເຊື່ອມຕໍ່ SSH ຜິດພາດ',
+                timeout: 'ໝົດເວລາເຊື່ອມຕໍ່',
+                refused: 'ການເຊື່ອມຕໍ່ຖືກປະຕິເສດ',
+                unreachable: 'ບໍ່ສາມາດເຂົ້າເຖິງເຄືອຂ່າຍ',
+                dns: 'ການຄົ້ນຫາ DNS ລົ້ມເຫຼວ',
+                auth: 'ການຢືນຢັນຕົວຕົນ SSH ລົ້ມເຫຼວ',
+                handshake: 'ການເຈລະຈາເພື່ອເຊື່ອມຕໍ່ລົ້ມເຫຼວ',
+                disconnected: 'ການເຊື່ອມຕໍ່ຖືກຕັດ',
+                unknown: 'ການກວດສອບໂນດລົ້ມເຫຼວໂດຍບໍ່ຮູ້ສາເຫດ',
+            },
             licenseException: 'ແຈ້ງເຕືອນ License ຜິດປົກກະຕິ',
             panelLogin: 'ແຈ້ງເຕືອນການລັອກອິນພາແນລຜິດປົກກະຕິ',
             sshLogin: 'ແຈ້ງເຕືອນການລັອກອິນ SSH ຜິດປົກກະຕິ',

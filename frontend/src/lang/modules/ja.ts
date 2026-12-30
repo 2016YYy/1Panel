@@ -208,6 +208,7 @@ const message = {
             serialNumber: 'シリアル番号',
             setGroup: 'グループを設定',
             manageGroup: 'グループ管理',
+            allGroups: 'すべてのグループ',
             backToList: 'リストに戻る',
             keepEdit: '編集を続ける',
             pin: '上部に固定',
@@ -2996,6 +2997,8 @@ const message = {
         finishTime: '前回の停止時間',
         workingDir: '作業ディレクトリ',
         composeFileMissing: 'Compose ファイルが検出されませんでした',
+        deleteComposeGroup:
+            'グループ「{0}」を削除しますか？Compose プロジェクトはデフォルトグループに移動します。実行中のコンテナには影響しません。',
         resource: 'リソース',
         macAddr: 'MACアドレス',
         exportHelper: '選択したイメージを1つのtarにエクスポートします。',
@@ -4262,6 +4265,10 @@ const message = {
         passkeyHelper: '素早くログインするため、最大 5 個のパスキーを登録できます',
         passkeyRequireSSL: 'Passkey はドメインをバインドして HTTPS でアクセスする必要があります',
         passkeyTrustedProxies: '信頼済みプロキシ',
+        panelProxiesHelper:
+            'ログイン、アクセス制御、ログにクライアント IP を使用します。空欄の場合は直接接続元の IP を使用します。',
+        panelProxiesWarning:
+            '転送ヘッダーを正しく設定する、使用中のリバースプロキシまたは CDN の IP・CIDR のみをカンマまたは改行で区切って入力してください。範囲が広すぎると IP を偽装されるおそれがあります。許可リストも確認してください。',
         passkeyTrustedProxiesHelper:
             '以下の IP/CIDR からのリクエストのみが Forwarded/X-Forwarded-Proto を HTTPS 判定に使います',
         passkeyNotSupported: 'ブラウザまたは環境がパスキー非対応です。ドメインと HTTPS を確認してください',
@@ -5169,6 +5176,8 @@ const message = {
         batchInput: 'バッチ入力',
         domainNotFQDN: 'このドメインはパブリックネットワークからアクセスできない可能性があります',
         domainInvalid: 'ドメイン形式が正しくありません',
+        domainOptionsConflict:
+            '{0} の重複した項目で SSL またはファイアウォールの設定が異なります。設定を統一するか、重複を削除してください。',
         allowFirewall: 'ファイアウォールで許可',
         allowFirewallHelp: 'サイト作成後、この TCP ポートを使用するすべてのドメインに対してポートを開放します。',
         domainBatchHelper: '1行に1ドメイン、形式: domain:port@ssl\n例: example.com:443@ssl または example.com',
@@ -8344,6 +8353,18 @@ const message = {
             triggerCondition: 'トリガー条件',
             loginFail: '以内にログイン失敗',
             nodeException: 'ノード異常アラート',
+            nodeFailure: {
+                response: 'Agent の応答が無効です',
+                config: 'SSH 接続設定エラー',
+                timeout: '接続タイムアウト',
+                refused: '接続が拒否されました',
+                unreachable: 'ネットワークに到達できません',
+                dns: 'DNS 名前解決に失敗しました',
+                auth: 'SSH 認証に失敗しました',
+                handshake: 'ハンドシェイクに失敗しました',
+                disconnected: '接続が切断されました',
+                unknown: '不明な理由でノードの確認に失敗しました',
+            },
             licenseException: 'ライセンス異常アラート',
             panelLogin: 'パネルログイン異常アラート',
             sshLogin: 'SSHログイン異常アラート',

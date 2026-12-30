@@ -213,6 +213,7 @@ const message = {
             serialNumber: 'Seri numarası',
             setGroup: 'Grup ata',
             manageGroup: 'Grupları Yönet',
+            allGroups: 'Tüm gruplar',
             backToList: 'Listeye Dön',
             keepEdit: 'Düzenlemeye Devam Et',
             pin: 'Üste sabitle',
@@ -2795,6 +2796,8 @@ const message = {
         newName: 'Yeni ad',
         workingDir: 'Çalışma Dizini',
         composeFileMissing: 'Compose dosyasi algilanmadi',
+        deleteComposeGroup:
+            '“{0}” grubu silinsin mi? Compose projeleri çalışan konteynerleri etkilemeden varsayılan gruba taşınacak.',
         source: 'Kaynak kullanımı',
         cpuUsage: 'CPU kullanımı',
         cpuTotal: 'CPU toplam',
@@ -4368,6 +4371,10 @@ const message = {
         passkeyHelper: 'Hızlı giriş için en fazla 5 passkey bağlanabilir',
         passkeyRequireSSL: 'Passkey kullanmak için alan adı bağlayın ve HTTPS erişimi sağlayın',
         passkeyTrustedProxies: 'Güvenilir proxyler',
+        panelProxiesHelper:
+            'Oturum açma, erişim denetimi ve günlükler için istemci IP adresini kullanır. Doğrudan bağlantı IP adresi için boş bırakın.',
+        panelProxiesWarning:
+            'Yalnızca kullandığınız ve iletim başlıklarını doğru ayarlayan ters proxy veya CDN IP adreslerini ya da CIDR bloklarını virgülle veya yeni satırla ayırarak girin. Geniş aralıklar IP sahteciliğine izin verir. İzin listesini kontrol edin.',
         passkeyTrustedProxiesHelper:
             'Sadece bu IP/CIDR kaynaklarından gelen isteklerde Forwarded ve X-Forwarded-Proto HTTPS belirlenmesinde kullanılır',
         passkeyNotSupported: 'Tarayıcı/ortam passkey desteklemiyor; alan adı ve HTTPS erişimini doğrulayın',
@@ -5274,6 +5281,8 @@ const message = {
         batchInput: 'Toplu Giriş',
         domainNotFQDN: 'Bu alan adı genel ağda erişilebilir olmayabilir',
         domainInvalid: 'Geçersiz alan adı biçimi',
+        domainOptionsConflict:
+            '{0} için yinelenen kayıtların SSL veya güvenlik duvarı ayarları farklı. Ayarları eşitleyin veya yinelenen kayıtları kaldırın.',
         allowFirewall: 'Güvenlik duvarında izin ver',
         allowFirewallHelp: 'Site oluşturulduktan sonra bu TCP bağlantı noktasını kullanan tüm alan adları için açar.',
         domainBatchHelper:
@@ -8499,6 +8508,18 @@ const message = {
             triggerCondition: 'Tetikleme Koşulu',
             loginFail: ' içinde oturum açma başarısızlığı',
             nodeException: 'Düğüm Hatası Uyarısı',
+            nodeFailure: {
+                response: 'Geçersiz Agent yanıtı',
+                config: 'SSH bağlantı yapılandırma hatası',
+                timeout: 'Bağlantı zaman aşımına uğradı',
+                refused: 'Bağlantı reddedildi',
+                unreachable: 'Ağa ulaşılamıyor',
+                dns: 'DNS çözümlemesi başarısız',
+                auth: 'SSH kimlik doğrulaması başarısız',
+                handshake: 'Bağlantı el sıkışması başarısız',
+                disconnected: 'Bağlantı kesildi',
+                unknown: 'Düğüm denetimi bilinmeyen bir nedenle başarısız oldu',
+            },
             licenseException: 'Lisans Hatası Uyarısı',
             panelLogin: 'Panel Girişi Hatası Uyarısı',
             sshLogin: 'SSH Girişi Hatası Uyarısı',

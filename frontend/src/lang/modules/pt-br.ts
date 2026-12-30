@@ -211,6 +211,7 @@ const message = {
             serialNumber: 'Número de série',
             setGroup: 'Definir grupo',
             manageGroup: 'Gerenciar Grupos',
+            allGroups: 'Todos os grupos',
             backToList: 'Voltar à Lista',
             keepEdit: 'Continuar Editando',
             pin: 'Fixar no topo',
@@ -3066,6 +3067,8 @@ const message = {
         finishTime: 'Horário da última parada',
         workingDir: 'Diretório de trabalho',
         composeFileMissing: 'Arquivo Compose nao detectado',
+        deleteComposeGroup:
+            'Excluir o grupo “{0}”? Os projetos do Compose serão movidos para o grupo padrão sem afetar os contêineres em execução.',
         resource: 'Recurso',
         macAddr: 'Endereço MAC',
         volumeHelper: 'Garanta que o conteúdo do volume esteja correto',
@@ -4369,6 +4372,10 @@ const message = {
         passkeyHelper: 'Para login rápido, é possível vincular até 5 passkeys',
         passkeyRequireSSL: 'Passkeys exigem domínio vinculado e acesso via HTTPS',
         passkeyTrustedProxies: 'Proxies confiáveis',
+        panelProxiesHelper:
+            'Usa o IP do cliente no login, controle de acesso e logs. Deixe em branco para usar o IP da conexão direta.',
+        panelProxiesWarning:
+            'Informe apenas IPs ou CIDRs de proxies reversos ou CDNs em uso que definam corretamente os cabeçalhos de encaminhamento. Separe com vírgulas ou quebras de linha. Faixas amplas permitem falsificação de IP. Confira a lista de IPs permitidos.',
         passkeyTrustedProxiesHelper:
             'Somente requisições originadas nesses IP/CIDR confiarão em Forwarded e X-Forwarded-Proto para detectar HTTPS',
         passkeyNotSupported: 'O navegador ou ambiente atual não suporta passkeys',
@@ -5295,6 +5302,8 @@ const message = {
         batchInput: 'Entrada em Lote',
         domainNotFQDN: 'Este domínio pode não estar acessível na rede pública',
         domainInvalid: 'Formato de domínio inválido',
+        domainOptionsConflict:
+            'As entradas duplicadas de {0} têm configurações de SSL ou firewall diferentes. Iguale as configurações ou remova as duplicatas.',
         allowFirewall: 'Permitir no firewall',
         allowFirewallHelp: 'Abre esta porta TCP após criar o site para todos os domínios que a utilizam.',
         domainBatchHelper:
@@ -8541,6 +8550,18 @@ const message = {
             triggerCondition: 'Condição de Disparo',
             loginFail: ' falhas de login em',
             nodeException: 'Alerta de Exceção de Nó',
+            nodeFailure: {
+                response: 'Resposta inválida do Agent',
+                config: 'Erro na configuração da conexão SSH',
+                timeout: 'Tempo de conexão esgotado',
+                refused: 'Conexão recusada',
+                unreachable: 'Rede inacessível',
+                dns: 'Falha na resolução DNS',
+                auth: 'Falha na autenticação SSH',
+                handshake: 'Falha na negociação da conexão',
+                disconnected: 'Conexão interrompida',
+                unknown: 'Falha na verificação do nó por motivo desconhecido',
+            },
             licenseException: 'Alerta de Exceção de Licença',
             panelLogin: 'Alerta de Exceção de Login no Painel',
             sshLogin: 'Alerta de Exceção de Login SSH',

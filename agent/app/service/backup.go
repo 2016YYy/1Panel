@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"path"
@@ -335,6 +336,34 @@ func (u *BackupService) RefreshToken(req dto.OperateByID) error {
 	return backupRepo.Save(&backup)
 }
 
+// The action owns the backup: a task timeout can precede the end of the restore.
+func finishRecover(t *task.Task, rollbackFile string, recoverErr *error, rollback func() error) {
+	if p := recover(); p != nil {
+		global.LOG.Errorf("recover panicked; rollback backup retained at %s", rollbackFile)
+		panic(p)
+	}
+	if *recoverErr != nil {
+		if t != nil {
+			t.Log(i18n.GetMsgByKey("RecoverFailedStartRollBack"))
+		}
+		if err := rollback(); err != nil {
+			detail := fmt.Errorf("rollback failed: %w; rollback backup retained at %s", err, rollbackFile)
+			*recoverErr = errors.Join(*recoverErr, detail)
+			global.LOG.Error(detail)
+			if t != nil {
+				t.LogFailedWithErr(i18n.GetMsgByKey("Rollback"), detail)
+			}
+			return
+		}
+		if t != nil {
+			t.LogSuccess(i18n.GetMsgByKey("Rollback"))
+		}
+	}
+	if err := os.Remove(rollbackFile); err != nil && !os.IsNotExist(err) {
+		global.LOG.Warnf("remove rollback backup %s failed: %v", rollbackFile, err)
+	}
+}
+
 func (u *BackupService) UploadForRecover(req dto.UploadForRecover) error {
 	fileOp := files.NewFileOp()
 	if !fileOp.Stat(req.TargetDir) {
@@ -532,7 +561,7 @@ accounts:
 				}
 				err = ctxErr
 			} else if account != downloadAccount {
-				if i == retry {
+				if i == retry || task.IsNonRetryable(err) {
 					break
 				}
 				continue

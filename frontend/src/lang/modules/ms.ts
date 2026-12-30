@@ -210,6 +210,7 @@ const message = {
             serialNumber: 'Nombor siri',
             setGroup: 'Tetapkan Kumpulan',
             manageGroup: 'Urus Kumpulan',
+            allGroups: 'Semua kumpulan',
             backToList: 'Kembali ke Senarai',
             keepEdit: 'Teruskan Mengedit',
             pin: 'Semat ke atas',
@@ -3049,6 +3050,8 @@ const message = {
         finishTime: 'Masa berhenti terakhir',
         workingDir: 'Direktori kerja',
         composeFileMissing: 'Fail Compose tidak dikesan',
+        deleteComposeGroup:
+            'Padam kumpulan “{0}”? Projek Compose akan dipindahkan ke kumpulan lalai tanpa menjejaskan kontena yang sedang berjalan.',
         resource: 'Sumber',
         macAddr: 'Alamat MAC',
         volumeHelper: 'Pastikan kandungan volum storan adalah betul',
@@ -4360,6 +4363,10 @@ const message = {
         passkeyHelper: 'Untuk log masuk pantas, maksimum 5 passkey boleh dipautkan',
         passkeyRequireSSL: 'Passkey memerlukan nama domain terikat dan akses HTTPS',
         passkeyTrustedProxies: 'Proksi dipercayai',
+        panelProxiesHelper:
+            'Gunakan IP klien untuk log masuk, semakan akses dan log. Biarkan kosong untuk menggunakan IP sambungan langsung.',
+        panelProxiesWarning:
+            'Masukkan hanya IP atau CIDR proksi songsang atau CDN yang digunakan dan menetapkan pengepala dengan betul. Pisahkan dengan koma atau baris baharu. Julat luas membolehkan pemalsuan IP. Semak senarai IP yang dibenarkan.',
         passkeyTrustedProxiesHelper:
             'Hanya permintaan daripada IP/CIDR ini akan mempercayai Forwarded dan X-Forwarded-Proto untuk menentukan HTTPS',
         passkeyNotSupported: 'Pelayar atau persekitaran semasa tidak menyokong passkey',
@@ -5267,6 +5274,8 @@ const message = {
         batchInput: 'Input Kelompok',
         domainNotFQDN: 'Domain ini mungkin tidak boleh diakses di rangkaian awam',
         domainInvalid: 'Format domain tidak sah',
+        domainOptionsConflict:
+            'Entri pendua untuk {0} mempunyai tetapan SSL atau tembok api yang berbeza. Samakan tetapan atau buang entri pendua.',
         allowFirewall: 'Benarkan dalam tembok api',
         allowFirewallHelp: 'Buka port TCP ini selepas laman dicipta untuk semua domain yang menggunakannya.',
         domainBatchHelper:
@@ -8484,6 +8493,18 @@ const message = {
             triggerCondition: 'Syarat Pencetus',
             loginFail: ' kegagalan log masuk dalam',
             nodeException: 'Amaran Kerosakan Nod',
+            nodeFailure: {
+                response: 'Respons Agent tidak sah',
+                config: 'Ralat konfigurasi sambungan SSH',
+                timeout: 'Sambungan tamat masa',
+                refused: 'Sambungan ditolak',
+                unreachable: 'Rangkaian tidak dapat dicapai',
+                dns: 'Carian DNS gagal',
+                auth: 'Pengesahan SSH gagal',
+                handshake: 'Rundingan sambungan gagal',
+                disconnected: 'Sambungan terputus',
+                unknown: 'Pemeriksaan nod gagal atas sebab yang tidak diketahui',
+            },
             licenseException: 'Amaran Kerosakan Lesen',
             panelLogin: 'Amaran Log Masuk Panel Tidak Normal',
             sshLogin: 'Amaran Log Masuk SSH Tidak Normal',
