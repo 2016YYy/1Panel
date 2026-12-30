@@ -3183,7 +3183,8 @@ const message = {
         websiteTimeInvalid:
             'Başlatma ve durdurma zamanlarını seçin; başlatma zamanı durdurma zamanından önce olmalıdır',
         cutWebsiteLog: 'Website log döndürme',
-        disableBackupEncryption: 'Bu biçim şifrelemeyi desteklemiyor. Devam ederseniz parola silinecek ve kaydettikten sonra yeni yedekler şifrelenmeyecek. Devam edilsin mi?',
+        disableBackupEncryption:
+            'Bu biçim şifrelemeyi desteklemiyor. Devam ederseniz parola silinecek ve kaydettikten sonra yeni yedekler şifrelenmeyecek. Devam edilsin mi?',
         cutWebsiteLogHelper: 'Döndürülen log dosyaları 1Panel yedek dizinine yedeklenecektir.',
         syncIpGroup: 'WAF IP gruplarını senkronize et',
         syncIpGroupHelper: 'WAF kara/beyaz listelerinde kullanılan uzak IP gruplarını senkronize eder',
@@ -3824,6 +3825,9 @@ const message = {
         downloadSuccess: 'Başarıyla indirildi',
         downloadFailed: 'İndirme başarısız',
         downloadFailureDetail: 'İndirme başarısız: {error}',
+        downloadAuthFailed: 'Kimlik doğrulama başarısız oldu. Kimlik bilgilerinizi kontrol edin.',
+        downloadForbidden: 'Bu kaynağa erişim izniniz yok.',
+        downloadNotFound: 'Uzak dosya bulunamadı.',
         theme: 'Tema',
         language: 'Dil',
         eol: 'Satır sonu',
@@ -3949,6 +3953,10 @@ const message = {
         ignoreCertificate: 'Güvensiz sunucu bağlantılarına izin ver',
         ignoreCertificateHelper:
             'Güvensiz sunucu bağlantılarına izin vermek, veri sızıntısına veya değiştirilmesine yol açabilir. Bu seçeneği yalnızca indirme kaynağına güvendiğinizde kullanın.',
+        wgetAuthUrlConflict: 'Kullanıcı adını ve parolayı indirme adresinden kaldırın.',
+        wgetUsernameInvalid: 'İki nokta üst üste içermeyen bir kullanıcı adı girin.',
+        wgetTokenInvalid: 'Boşluk içermeyen, görünür ASCII karakterlerinden oluşan bir belirteç girin.',
+        wgetAuthInsecure: 'Kimlik bilgilerinizi korumak için HTTPS kullanın ve sunucu sertifikasını doğrulayın.',
         useProxy: 'Proxy ile indir',
         useProxyHelper: 'Uzak indirme URL’sine erişmek için panel ayarlarındaki proxy sunucusunu kullanır',
         uploadOverLimit: 'Dosya sayısı 1000’i aşıyor! Lütfen sıkıştırıp yükleyin',
@@ -4815,6 +4823,10 @@ const message = {
         syncStart: 'Senkronizasyon başlıyor! Lütfen uygulama mağazasını daha sonra yenileyin',
         advanced: 'Gelişmiş ayarlar',
         cpuCore: 'çekirdek(ler)',
+        cpuShares: 'CPU ağırlığı',
+        blkioWeight: 'Disk G/Ç ağırlığı',
+        weightHelper:
+            '{0}-{1}. Varsayılan için boş bırakın veya 0 girin. Ana makine destekliyorsa kaynak rekabetinde daha yüksek ağırlık öncelik sağlar.',
         containerName: 'Konteyner adı',
         containerNameHelper: 'Konteyner adı ayarlanmadığında otomatik olarak oluşturulacaktır',
         allowPort: 'Dış erişim',
@@ -5002,6 +5014,7 @@ const message = {
         dnsRecordAccount: 'DNS sağlayıcısı',
         dnsRecordZone: 'Alan adı',
         dnsRecordHost: 'Ana bilgisayar',
+        dnsRecordHostHelper: "Bölge kökü için {'@'} veya www gibi bir ana makine adı girin.",
         dnsRecordValue: 'Değer',
         dnsRecordTTL: 'TTL (saniye)',
         dnsRecordPriority: 'Öncelik',
@@ -5009,11 +5022,11 @@ const message = {
         dnsRecordRemark: 'Not',
         dnsRecordCreate: 'Kayıt ekle',
         dnsRecordNoAccount:
-            'Desteklenen bir DNS sağlayıcısı bulunamadı. Önce bir Cloudflare, AliYun, AWS Route53 veya TencentCloud sağlayıcısı ekleyin.',
+            'Desteklenen bir DNS sağlayıcısı bulunamadı. Önce bir Cloudflare, AliYun, Huawei Cloud, AWS Route53 veya TencentCloud sağlayıcısı ekleyin.',
         dnsRecordUseIP: 'IP kullan',
         dnsRecordUseIPMismatch: 'Sistem adresi "{0}" bu kayıt türü için geçerli bir IP değil.',
         dnsRecordUseIPEmpty: 'Sunucu IP adresi ayarlanmamış. Önce Panel Ayarları bölümünden ayarlayın.',
-        dnsRecordValueHelper: 'Route 53 için birden fazla değeri ayrı satırlara yazın',
+        dnsRecordValueHelper: '{0} için birden fazla değeri ayrı satırlara yazın',
         dnsRecordLine: 'DNS hattı',
         dnsRecordSetId: 'Kayıt kümesi kimliği',
         dnsRecordReadOnly: 'Salt okunur',
@@ -8491,12 +8504,21 @@ const message = {
             sshLogin: 'SSH Girişi Hatası Uyarısı',
             panelIpLogin: 'Panel Girişi IP Hatası Uyarısı',
             sshIpLogin: 'SSH Girişi IP Hatası Uyarısı',
-            ipWhiteListHelper:
-                'Beyaz listedeki IP’ler kurallara tabi değildir ve başarılı girişlerde uyarı oluşturulmaz',
+            sshLoginLocalHelper:
+                'Varsayılan olarak sunucunun kendi IP adreslerinden veya geri döngü adreslerinden yapılan başarılı SSH girişlerinde uyarı gönderilmez.',
             nodeExceptionRule: 'Düğüm hatası uyarısı, günde {0} kez gönderilir',
             licenseExceptionRule: 'Lisans hatası uyarısı, günde {0} kez gönderilir',
-            panelLoginRule: 'Panel girişi uyarısı, günde {0} kez gönderilir',
-            sshLoginRule: 'SSH girişi uyarısı, günde {0} kez gönderilir',
+            loginRule:
+                '{0} dakika içinde {1} başarısız giriş veya izin listeleri dışından başarılı giriş. Kural başına günde en fazla {2} uyarı.',
+            loginFailure: 'Başarısız giriş uyarısı',
+            loginSuccessHelper:
+                'Başarılı girişte kaynak IP ve bölge izin listelerinde yoksa uyarı gönderilir. İzin listeleri başarısız giriş uyarılarını etkilemez.',
+            loginRegionAllowlist: 'İzin verilen bölgeler',
+            loginRegionHelper:
+                'Her satıra bir ülke veya ülke/il girin. İngilizce veya Çince adlar ya da ülke kodu kullanın. Konum bilinmiyorsa yalnızca izin verilen IP listesi kontrol edilir.',
+            loginRegionInvalid: 'Her satıra yalnızca bir ülke veya ülke/il girin.',
+            loginSendCountHelper:
+                'Günlük sınır, başarısız girişlere ve izin listeleri dışındaki başarılı girişlere ayrı ayrı uygulanır.',
             userNameHelper: 'Kullanıcı adı boşsa, varsayılan olarak gönderici adresi kullanılacaktır',
             alertConfigHelper: 'Panel mesaj gönderimini almak için uyarı bildirim kanallarını yapılandırın',
             weComConfigHelper: 'WeCom uyarı bildirim yapılandırması',
